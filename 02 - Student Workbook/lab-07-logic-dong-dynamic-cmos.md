@@ -24,7 +24,7 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 
 | Hạng mục | Chi tiết |
 |---|---|
-| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1).<br>- Thư viện mô hình SPICE: `04 - Models_and_Libraries/C5_models.txt` (NMOS: `N`, PMOS: `P`). |
+| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1).<br>- Thư viện mô hình SPICE: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0) (NMOS: `N`, PMOS: `P`). |
 | **Sản phẩm bàn giao cuối buổi** | - Mạch mô phỏng Charge Sharing 2-NMOS nối tiếp (có/không có Keeper).<br>- Tế bào Domino OR4 `domino_or4_x1{sch}` ($9\text{T}$) và bảng đo kiểm 6 tổ hợp.<br>- Đồ thị quét hai đại lượng ($t_{pd,eval}$ và $V_{X,min}$) theo kích thước Keeper.<br>- Kết quả mô phỏng chuỗi 2 tầng Dynamic vs Domino và bảng so sánh PPA với Static OR4. |
 | **Kế thừa cho các bài sau** | - Kiến thức thiết kế thanh ghi/cổng tốc độ cao và kỹ thuật kiểm soát nhiễu nút động (hữu ích cho các mạch giải mã hoặc cộng nhanh nâng cao). |
 
@@ -103,7 +103,7 @@ Cổng Domino OR4 chỉ cần $9$ transistor ($1$ $M_{pre}$, $1$ $M_{eval}$, $4$
 
 1. Mở LTspice, sử dụng khung mạch thử nghiệm **2-NMOS nối tiếp** (tạo 2 bản sao song song trong cùng tệp `.sp`: nhánh không Keeper cho nút `x_nokp`/`y_nokp` và nhánh có Keeper cho nút `x_kp`/`y_kp` với `W_kp = 4λ, L_kp = 4λ`):
    ```spice
-   .include "04 - Models_and_Libraries/C5_models.txt"
+   .include "C5_models.txt"
    Vdd vdd 0 DC 5.0
    * Vi du nhanh khong Keeper (tao tuong tu nhanh co Keeper PMOS noi y_kp -> x_kp)
    Mp_pre  x_nokp clk vdd vdd P W=3.6u L=0.6u
@@ -294,4 +294,4 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 1. N. H. E. Weste & D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th Ed., Addison-Wesley (Chương 9: Dynamic & Domino Logic).
 2. J. M. Rabaey, A. Chandrakasan & B. Nikolic, *Digital Integrated Circuits: A Design Perspective*, 2nd Ed., Prentice Hall (Chương 6: Designing Combinational Logic Gates — Dynamic CMOS).
 3. R. Jacob Baker, *CMOS: Circuit Design, Layout, and Simulation*, 3rd Ed., Wiley-IEEE Press.
-4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `04 - Models_and_Libraries/C5_models.txt`.
+4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0).

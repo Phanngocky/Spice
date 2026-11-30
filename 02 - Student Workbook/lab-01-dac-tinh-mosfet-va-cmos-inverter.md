@@ -292,7 +292,7 @@ CL out 0 {CL_val}
 Bằng mô hình giải tích bậc hai, hãy dự đoán các giá trị điện áp $V_{IL}, V_{IH}$ (tại điểm có đạo hàm $\frac{dV_{out}}{dV_{in}} = -1$) và tính các lề nhiễu logic $NM_L = V_{IL} - V_{OL}$, $NM_H = V_{OH} - V_{IH}$ (với $V_{OL} = 0\,\text{V}, V_{OH} = 5,0\,\text{V}$). Dự đoán $NM_L$ và $NM_H$ giá trị nào lớn hơn?
 
 ### P7. Ước lượng điện dung ngõ vào $C_{in}$
-Dựa vào chiều dày oxit cổng $T_{ox}$ tra được ở P1 ($T_{ox} = 9,5\,\text{nm}$), hãy tính điện dung đơn vị $C_{ox} = \frac{\varepsilon_{ox}}{T_{ox}}$ (với $\varepsilon_{ox} \approx 3,45 \times 10^{-11}\,\text{F/m}$). Ước lượng tổng điện dung cổng ngõ vào của Inverter:
+Dựa vào chiều dày oxit cổng $T_{ox}$ tra được ở P1, hãy tính điện dung đơn vị $C_{ox} = \frac{\varepsilon_{ox}}{T_{ox}}$ (với $\varepsilon_{ox} \approx 3,45 \times 10^{-11}\,\text{F/m}$). Ước lượng tổng điện dung cổng ngõ vào của Inverter:
 $$C_{in} \approx C_{ox} \cdot (W_n L_n + W_p L_p)$$
 
 ---
@@ -361,10 +361,11 @@ $$C_{in} \approx C_{ox} \cdot (W_n L_n + W_p L_p)$$
 5. Tạo các chân giao tiếp (Export Ports): `in` (Input), `out` (Output), `vdd` (Power), `gnd` (Ground). Lưu ý gõ chính xác chữ thường.
 6. Kiểm tra quy tắc điện tử: chọn menu **Tools $\to$ ERC $\to$ Check Electrical Rules** (đảm bảo không có lỗi hở dây hoặc ngắn mạch).
 7. Xuất netlist SPICE: chọn menu **Tools $\to$ Simulation (Spice) $\to$ Write Spice Deck**, lưu tệp `inv_vtc.sp`.
-8. Mở netlist trong trình soạn thảo hoặc LTspice. Bổ sung các lệnh nguồn kích thích và lệnh phân tích:
+8. Mở netlist trong trình soạn thảo hoặc LTspice. Kiểm tra thứ tự chân trong dòng `.SUBCKT inv_x1 ...` do Electric sinh ra, sau đó bổ sung dòng gọi cell và các lệnh nguồn kích thích, lệnh phân tích:
    ```spice
    * Khung lenh dieu khien mo phong VTC
    .include C5_models.txt
+   X1 in out vdd 0 inv_x1
    Vdd vdd 0 DC 5.0
    Vin in  0 DC 2.5
    .dc Vin 0 5 0.002

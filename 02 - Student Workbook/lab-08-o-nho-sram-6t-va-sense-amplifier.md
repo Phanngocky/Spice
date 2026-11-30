@@ -23,7 +23,7 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 
 | Hạng mục | Chi tiết |
 |---|---|
-| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1).<br>- Thư viện mô hình SPICE: `04 - Models_and_Libraries/C5_models.txt` (NMOS: `N`, PMOS: `P`). |
+| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1).<br>- Thư viện mô hình SPICE: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0) (NMOS: `N`, PMOS: `P`). |
 | **Sản phẩm bàn giao cuối buổi** | - Netlist & đồ thị Butterfly đo $SNM_{hold}$ và $SNM_{read}$ của `sram_6t_cell`.<br>- Kết quả mô phỏng Đọc tĩnh ($V_Q$), Đọc động ($\Delta V_{BL}(t)$ trên $C_{BL}=1\,\text{pF}$) và Ghi ($t_{write\_0}, t_{write\_1}$).<br>- Schematic `sense_amp_vlsa{sch}` và kết quả đo $t_{latch}$ ($\pm 150\,\text{mV}$) cùng bảng so sánh đọc có/không VLSA. |
 | **Kế thừa cho các bài sau** | - Nền tảng thiết kế khối nhớ đệm / thanh ghi cho đề tài đồ án môn học (Lưu ý: Bài 8 là bài tự chọn/đồ án, không bắt buộc vẽ Layout trong giờ thực hành). |
 
@@ -256,4 +256,4 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 1. N. H. E. Weste & D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th Ed., Addison-Wesley (Chương 12: Memory Subsystems — 6T SRAM & Sense Amplifiers).
 2. J. M. Rabaey, A. Chandrakasan & B. Nikolic, *Digital Integrated Circuits: A Design Perspective*, 2nd Ed., Prentice Hall (Chương 12: Designing Memory and Array Structures).
 3. E. Seevinck, F. J. List, & J. Lohstroh, *"Static-Noise Margin Analysis of MOS SRAM Cells"*, IEEE JSSC, Vol. SC-22, No. 5, 1987 (Phương pháp xoay trục $45^\circ$ đo SNM).
-4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `04 - Models_and_Libraries/C5_models.txt`.
+4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0).

@@ -24,7 +24,7 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 
 | Hạng mục | Chi tiết |
 |---|---|
-| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Lab 1): $W_n = 4\lambda = 1.2\,\mu\text{m}, W_p = 12\lambda = 3.6\,\mu\text{m}, L = 2\lambda = 0.6\,\mu\text{m}$.<br>- Thư viện mô hình SPICE: `04 - Models_and_Libraries/C5_models.txt` (NMOS: `N`, PMOS: `P`).<br>- Khung chiều cao cell chuẩn $H_{cell} = 40\lambda = 12.0\,\mu\text{m}$ (hoặc theo chuẩn ray nguồn đã thống nhất). |
+| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Lab 1): $W_n = 4\lambda = 1.2\,\mu\text{m}, W_p = 12\lambda = 3.6\,\mu\text{m}, L = 2\lambda = 0.6\,\mu\text{m}$.<br>- Thư viện mô hình SPICE: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0) (NMOS: `N`, PMOS: `P`).<br>- Khung chiều cao cell chuẩn $H_{cell} = 40\lambda = 12.0\,\mu\text{m}$ (hoặc theo chuẩn ray nguồn đã thống nhất). |
 | **Sản phẩm bàn giao cuối buổi** | - Tế bào Cổng truyền `tg_gate{sch}` (và `tg_gate{ic}`).<br>- Tế bào MUX 2:1 `mux2_tg{sch}`, `mux2_tg{lay}` (đạt DRC 0 lỗi, NCC MATCH) và `mux2_tg{ic}`.<br>- Tế bào MUX 4:1 `mux4_tg{sch}` và `mux4_tg{ic}`.<br>- Tệp kết quả mô phỏng LTspice (.raw/.log) cho Pass Transistor, $R_{TG}(V_{in})$, MUX2 (bao gồm ca chồng dẫn), MUX4 và chuỗi Elmore (Post-lab). |
 | **Kế thừa cho các bài sau** | - `tg_gate{ic}` và `inv_x1{ic}` dùng trực tiếp cho **Bài 5 (D-Latch & D-Flip-Flop)**. <br>- `mux2_tg{ic}` và `mux4_tg{ic}` dùng cho khối chọn đường dữ liệu của **Bài 10 (Capstone ALU 4-bit)**. |
 
@@ -96,7 +96,7 @@ trong đó $\beta_n = K'_n (W/L)_n$ và $\beta_p = K'_p (W/L)_p$.
 > [!IMPORTANT]
 > Sinh viên phải hoàn thành toàn bộ phần tính toán và sơ đồ dưới đây trước giờ vào phòng máy để phục vụ **Cổng kiểm tra Pre-lab (10 phút đầu giờ)**.
 
-Sử dụng tham số tiến trình MOSIS C5N trích xuất từ `04 - Models_and_Libraries/C5_models.txt`:  
+Sử dụng tham số tiến trình MOSIS C5N trích xuất từ `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0):  
 $V_{DD} = 5.0\,\text{V}$, NMOS (`N`): $V_{th0,n} = 0.70\,\text{V}, K'_n = 120\,\mu\text{A/V}^2, \gamma_n = 0.40\,\text{V}^{1/2}, 2\phi_{Fn} = 0.70\,\text{V}$;  
 PMOS (`P`): $|V_{th0,p}| = 0.80\,\text{V}, K'_p = 40\,\mu\text{A/V}^2, \gamma_p = 0.50\,\text{V}^{1/2}, 2\phi_{Fp} = 0.70\,\text{V}$.
 
@@ -137,7 +137,7 @@ PMOS (`P`): $|V_{th0,p}| = 0.80\,\text{V}, K'_p = 40\,\mu\text{A/V}^2, \gamma_p 
 
 ### Ex4.1: Khảo sát Pass Transistor, Cổng Truyền TG và Đường cong $R_{TG}(V_{in})$ (LTspice)
 
-1. Tạo mạch mô phỏng mới trên LTspice, khai báo `.include "04 - Models_and_Libraries/C5_models.txt"` (hoặc đường dẫn tương ứng trên máy phòng lab) và nguồn `Vdd = 5.0V`.
+1. Tạo mạch mô phỏng mới trên LTspice, khai báo `.include "C5_models.txt"` (hoặc đường dẫn tương ứng trên máy phòng lab) và nguồn `Vdd = 5.0V`.
 2. Dựng **4 nhánh thí nghiệm** độc lập với tải $C_L = 50\,\text{fF}$, kích thước chuẩn ($W_n = 1.2\,\mu\text{m}, W_p = 3.6\,\mu\text{m}, L = 0.6\,\mu\text{m}$):
    - **Nhánh 1 (NMOS Pass):** Gate = $5\,\text{V}$, Bulk = $0\,\text{V}$.
    - **Nhánh 2 (PMOS Pass):** Gate = $0\,\text{V}$, Bulk = $5\,\text{V}$.
@@ -373,4 +373,4 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 1. N. H. E. Weste & D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th Ed., Addison-Wesley (Chương 1, 4 & 9: Pass Transistors, Transmission Gates, Muxes).
 2. J. M. Rabaey, A. Chandrakasan & B. Nikolic, *Digital Integrated Circuits: A Design Perspective*, 2nd Ed., Prentice Hall (Chương 6: Designing Combinational Logic Gates — Pass-Transistor Logic & Elmore Delay).
 3. R. Jacob Baker, *CMOS: Circuit Design, Layout, and Simulation*, 3rd Ed., Wiley-IEEE Press (Hướng dẫn công cụ Electric VLSI & LTspice với tiến trình C5N).
-4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `04 - Models_and_Libraries/C5_models.txt`.
+4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0).

@@ -1495,10 +1495,10 @@ Khối ALU hỗ trợ 4 phép toán cơ bản chọn qua 2 bit điều khiển $
 
 | Mã lệnh $OP[1:0]$ | Tên phép toán | Biểu thức thực hiện | Cờ tràn $C_{out}$ | Cờ Zero ($Z$) | Đường truyền dữ liệu kích hoạt |
 | :---: | :---: | :--- | :---: | :---: | :--- |
-| **`00`** | **ADD** | $Y = A + B + C_{in}$ | Sinh từ CLA4 | $1$ nếu $OUT=0000$ | Khối cộng nhanh CLA 4-bit. |
-| **`01`** | **AND** | $Y = A \text{ AND } B$ | Bị ép về $0$ | $1$ nếu $OUT=0000$ | 4 cổng NAND2 + 4 Inverter. |
-| **`10`** | **OR** | $Y = A \text{ OR } B$ | Bị ép về $0$ | $1$ nếu $OUT=0000$ | 4 cổng NOR2 + 4 Inverter. |
-| **`11`** | **XOR** | $Y = A \oplus B$ | Bị ép về $0$ | $1$ nếu $OUT=0000$ | 4 cổng XOR 6T chuyên dụng. |
+| **`00`** | **ADD** | $Y = A + B + C_{in}$ | Sinh từ RCA4 / CLA4 | $1$ nếu $OUT=0000$ | Khối cộng RCA 4-bit (112T, baseline) hoặc CLA 4-bit (164T, tùy chọn). |
+| **`01`** | **AND** | $Y = A \text{ AND } B$ | Bị ép về $0$ | $1$ nếu $OUT=0000$ | 4 cổng NAND2 + 4 Inverter (24T). |
+| **`10`** | **OR** | $Y = A \text{ OR } B$ | Bị ép về $0$ | $1$ nếu $OUT=0000$ | 4 cổng NOR2 + 4 Inverter (24T). |
+| **`11`** | **XOR** | $Y = A \oplus B$ | Bị ép về $0$ | $1$ nếu $OUT=0000$ | 4 cổng XOR 8T (32T; hoặc 6T nếu tối ưu). |
 
 ```
                        ALU 4-BIT TOP-LEVEL PIPELINE
@@ -1507,36 +1507,36 @@ Khối ALU hỗ trợ 4 phép toán cơ bản chọn qua 2 bit điều khiển $
            v                                               v
      +------------+      +-------------------+       +------------+
      | INPUT REGS |----->| COMBINATIONAL     |------>| OUTPUT REG |-----> OUT[3:0]
-     | (A, B, Cin)|      | CORE:             |       | 4-bit DFF  |
-     +------------+      | - CLA 4-bit (134T)|       +------------+
-                         | - Logic Unit (72T)|             |
-     OP[1:0] ----------->| - MUX 4:1 (64T)   |             +---------> Flags (Z, Cout)
+     | (A, B, Cin)|      | CORE (RCA 404T):  |       | 4-bit DFF  |
+     +------------+      | - RCA 4-bit (112T)|       +------------+
+                         | - Logic Unit (80T)|             |
+     OP[1:0] ----------->| - MUX 4:1 (72T)   |             +--- Flags (Z, Cout trước DFF)
                          +-------------------+
 ```
 
-*Sơ đồ kiến trúc vi mạch ALU 4-bit và Bản đồ Floorplan mặt bằng chip:*
+*Sơ đồ kiến trúc vi mạch ALU 4-bit và Bản đồ Floorplan lát cắt 1-bit (`alu_1b_slice`, 88T):*
 - [alu_4bit_top_architecture.png](file:///d:/tam/VLSI_Spice/02%20-%20Student%20Workbook/images/alu_4bit_top_architecture.png)
 - [alu_chip_layout_floorplan.png](file:///d:/tam/VLSI_Spice/02%20-%20Student%20Workbook/images/alu_chip_layout_floorplan.png)
 
 ---
 
-## 10.3 Phân tích ngân sách thời gian & Tính khả thi của mốc $f_{max} \ge 1,0\,\text{GHz}$
+## 10.3 Phân tích ngân sách thời gian & Mục tiêu kiểm chứng $f_{max} \ge 1,0\,\text{GHz}$
 Đường tới hạn (Critical Path) dài nhất của vi mạch diễn ra ở phép toán **ADD**:  
-$\text{CLK} \to \text{Thanh ghi ngõ vào} \to \text{Khối tạo PG} \to \text{Khối CLG} \to \text{Khối Sum} \to \text{MUX 4:1} \to \text{Thanh ghi ngõ ra}$.
+$\text{CLK} \to \text{Thanh ghi ngõ vào} \to \text{Khối cộng 4-bit (RCA/CLA)} \to \text{MUX 4:1} \to \text{Thanh ghi ngõ ra}$.
 
-### Bảng phân tích chi tiết từng phân đoạn trễ
-| Phân đoạn đường truyền tới hạn | Ký hiệu | Giá trị Pre-layout | Giá trị Post-PEX | Nguồn gốc dữ liệu |
+### Bảng phân tích chi tiết từng phân đoạn trễ (Pre-layout tham chiếu)
+| Phân đoạn đường truyền tới hạn | Ký hiệu | Giá trị Pre-layout (RCA) | Giá trị Pre-layout (CLA) | Nguồn gốc dữ liệu |
 | :--- | :--- | :---: | :---: | :--- |
-| **Trễ Clock-to-Q thanh ghi nguồn** | $t_{c-q}$ | $110\,\text{ps}$ | $155\,\text{ps}$ | SPICE DFF MS tải 20 fF. |
-| **Trễ bộ cộng nhanh CLA 4-bit** | $t_{CLA4}$ | $230\,\text{ps}$ | $315\,\text{ps}$ | Đo nhánh $A[0] \to Sum[3]$. |
-| **Trễ bộ dồn kênh MUX 4:1** | $t_{MUX4}$ | $65\,\text{ps}$ | $92\,\text{ps}$ | 2 tầng Transmission Gate. |
-| **Thời gian thiết lập thanh ghi đích** | $t_{setup}$ | $75\,\text{ps}$ | $85\,\text{ps}$ | Đo theo quy tắc push-out 10%. |
-| **Dung sai lệch pha xung nhịp** | $t_{skew}$ | $40\,\text{ps}$ | $55\,\text{ps}$ | Ước lượng mạng cây Clock H-tree. |
-| **CHU KỲ XUNG NHỊP TỐI THIỂU** | **$T_{clk,min}$** | **$520\,\text{ps}$** | **$702\,\text{ps}$** | **Tổng các thành phần.** |
-| **TẦN SỐ HOẠT ĐỘNG TỐI ĐA** | **$f_{max}$** | **$1,92\,\text{GHz}$** | **$1,42\,\text{GHz}$** | $1 / T_{clk,min}$. |
+| **Trễ Clock-to-Q thanh ghi nguồn** | $t_{c-q}$ | $144\,\text{ps}$ | $144\,\text{ps}$ | Số liệu hiệu chỉnh Lab 5. |
+| **Trễ bộ cộng 4-bit** | $t_{\text{Adder}}$ | $295\,\text{ps}$ | $205\,\text{ps}$ | Lab 6 (RCA) / Lab 9 (CLA). |
+| **Trễ bộ dồn kênh MUX 4:1** | $t_{MUX4}$ | $95\,\text{ps}$ | $95\,\text{ps}$ | Lab 4 (2 tầng Transmission Gate). |
+| **Thời gian thiết lập thanh ghi đích** | $t_{setup}$ | $76\,\text{ps}$ | $76\,\text{ps}$ | Số liệu hiệu chỉnh Lab 5. |
+| **Dung sai lệch pha xung nhịp** | $t_{skew}$ | $40\,\text{ps}$ | $40\,\text{ps}$ | Ước lượng mạng cây Clock. |
+| **CHU KỲ XUNG NHỊP TỐI THIỂU** | **$T_{clk,min}$** | **$650\,\text{ps}$** | **$560\,\text{ps}$** | **Tổng các thành phần.** |
+| **TẦN SỐ HOẠT ĐỘNG TỐI ĐA** | **$f_{max}$** | **$1,54\,\text{GHz}$** | **$1,79\,\text{GHz}$** | $1 / T_{clk,min}$ (Pre-layout). |
 
 **Kết luận chuyên môn cho giảng viên:**
-Mục tiêu $f_{max} \ge 1,0\,\text{GHz}$ mà đề cương đề ra là **hoàn toàn thực tế và có biên an toàn kỹ thuật vững chắc** ($f_{max,PEX} \approx 1,42\,\text{GHz} > 1,0\,\text{GHz}$ với biên dự phòng $>40$%). Giảng viên có thể tự tin đưa tiêu chí $f_{clk} \ge 1,0\,\text{GHz}$ vào rubric chấm điểm nghiệm thu đồ án!
+Mục tiêu $f_{max} \ge 1,0\,\text{GHz}$ là **mục tiêu thiết kế cần sinh viên kiểm chứng thực tế bằng SPICE** (đặc biệt sau trích xuất PEX trên lát cắt `alu_1b_slice`, vì ký sinh dây nối thường làm tăng trễ 25–40%). Khi kiểm thử chức năng tổng quát 6 vector, sinh viên chạy ở xung nhịp chuẩn $f_{clk} = 200\,\text{MHz}$ ($T = 5\,\text{ns}$) trước khi quét tìm $f_{max}$ thực tế.
 
 ---
 
@@ -1554,7 +1554,7 @@ Mục tiêu $f_{max} \ge 1,0\,\text{GHz}$ mà đề cương đề ra là **hoàn
 | **Lab 7** | Mục III.4 | Lấy ví dụ OR4 để giải thích chia sẻ điện tích; gọi inverter $16\lambda/8\lambda$ là "high-skew". | **C** | Thay ví dụ OR4 bằng AND3/AND4 (có nút nội xếp chồng); đính chính inverter $16\lambda/8\lambda$ là **low-skew** ($V_M \approx 2,27\,\text{V}$). |
 | **Lab 8** | Mục III.2a | Công thức $V_Q \approx \frac{V_{DD}-V_{tn}}{2CR}$ cho $1,08\,\text{V} > V_{tn}$, tự mâu thuẫn tiêu chí. | **C** | Thay bằng công thức giải tích đúng $V_Q \approx 0,789\,\text{V}$; tiêu chí an toàn là so với ngưỡng lật $V_{trip} \approx 1,48\,\text{V}$. |
 | **Lab 9** | Mục III.3 | Định cỡ chuỗi 5 NMOS chỉ cho $8\lambda$; câu hỏi Pre-lab lộ đáp án "hoàn toàn xứng đáng". | **C** | Giải thích sự đánh đổi diện tích ($8\lambda$ chấp nhận điện trở lớn gấp 2,5 lần); đổi câu hỏi thành "Dự đoán, đo và so sánh". |
-| **Lab 10** | Mục I & III | Đếm transistor vênh giữa MUX4 ($64\text{T}$ vs $72\text{T}$); mục tiêu $1\,\text{GHz}$ chưa có cơ sở thực nghiệm. | **C** | Thống nhất cách đếm 358 Transistors toàn chip; khẳng định $f_{max,PEX} \approx 1,42\,\text{GHz}$ đủ sức đạt chuẩn $1,0\,\text{GHz}$. |
+| **Lab 10** | Mục I & III | Đếm transistor vênh ("358T"); phạm vi layout toàn chip quá tải cho 1 buổi; dùng số liệu trễ cũ. | **C** | Chốt `404 T` (Baseline RCA) / `456 T` (Optional CLA) và `88 T` cho lát cắt `alu_1b_slice`; tách `2 × 135'` (Buổi 1: SPICE, Buổi 2: Layout + DRC + LVS + PEX); cập nhật ngân sách trễ `144/76/95 ps`. |
 
 *(Quy ước mức độ: **C** = Chắc chắn sai lệch lý thuyết/toán học, bắt buộc phải đính chính trước khi giảng dạy).*
 

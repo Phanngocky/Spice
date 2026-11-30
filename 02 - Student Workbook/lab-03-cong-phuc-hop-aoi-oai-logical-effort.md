@@ -7,7 +7,7 @@
 **Thời lượng:** 135 phút (3 tiết tiêu chuẩn trên phòng máy) + Tự học Pre-lab & Hoàn thiện Post-lab  
 **Công cụ sử dụng:** Electric VLSI Design System (v9.07+), LTspice XVII / LTspice 2025  
 **Công nghệ tham chiếu:** MOSIS SCMOS SUBMICRON C5N 0.5µm ($\lambda_{DR} = 0,30\,\mu\text{m}$, 3 Metal layers, $V_{DD} = 5,0\,\text{V}$)  
-**Thư mục làm việc chuẩn:** `D:\lab_vlsi\lab03_MSSV_HoTen\`  
+**Thư mục làm việc chuẩn:** `lab03_MSSV_HoTen\`  
 ---
 
 ## 1. MỤC TIÊU BÀI THỰC HÀNH
@@ -27,13 +27,13 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 ## 2. KẾ THỪA VÀ SẢN PHẨM BÀN GIAO
 
 ### 2.1 Kế thừa từ Bài 1 và Bài 2
-- **Thư viện mô hình SPICE:** Tệp mô hình MOSIS C5N Level 3 [C5_models.txt](file:///d:/tam/VLSI_Spice/04%20-%20Models_and_Libraries/C5_models.txt) ($V_{DD} = 5,0\,\text{V}, V_{tn0} = 0,70\,\text{V}, |V_{tp0}| = 0,80\,\text{V}, K'_n = 120\,\mu\text{A/V}^2, K'_p = 40\,\mu\text{A/V}^2, \text{TOX} = 9,5\,\text{nm}$).
+- **Thư viện mô hình SPICE:** Tệp mô hình MOSIS C5N Level 3 `C5_models.txt` ($V_{DD} = 5,0\,\text{V}, V_{tn0} = 0,70\,\text{V}, |V_{tp0}| = 0,80\,\text{V}, K'_n = 120\,\mu\text{A/V}^2, K'_p = 40\,\mu\text{A/V}^2, \text{TOX} = 9,5\,\text{nm}$).
 - **Tế bào chuẩn Inverter cơ sở (`INV_X1`):** $W_n = 4\lambda_{DR} = 1,20\,\mu\text{m}, W_p = 12\lambda_{DR} = 3,60\,\mu\text{m}, L = 2\lambda_{DR} = 0,60\,\mu\text{m}$, $R_{on,n0} \approx 969\,\Omega, R_{on,p0} \approx 992\,\Omega, C_{in,inv} \approx 10 - 13\,\text{fF}$.
 - **Quy chuẩn ô mở rộng:** Với tế bào có transistor $W_p = 24\lambda_{DR}$ chưa gập ngón (unfolded), chiều cao ô chuẩn mở rộng là $H_{cell} = 60\lambda_{DR} = 18,0\,\mu\text{m}$; hai ray nguồn kim loại Metal 1 có độ rộng $\ge 6\lambda_{DR} = 1,80\,\mu\text{m}$.
 - **Kỹ năng thiết kế & Kiểm chứng:** Thao tác vẽ Schematic, đóng gói Icon, tạo Layout, kiểm tra DRC, NCC LVS và trích xuất PEX trong Electric VLSI kết hợp mô phỏng LTspice.
 
 ### 2.2 Sản phẩm bàn giao sau buổi thực hành
-1. **Thư viện Electric:** `D:\lab_vlsi\lab03_MSSV_HoTen\lab03_MSSV.jelib` chứa đủ các cell:
+1. **Thư viện Electric:** `lab03_MSSV_HoTen\lab03_MSSV.jelib` chứa đủ các cell:
    - `aoi21_x1{sch}`: Sơ đồ nguyên lý cổng AOI21 3 ngõ vào.
    - `aoi21_x1{ic}`: Icon ký hiệu cổng AOI21 chuẩn.
    - `aoi21_x1{lay}`: Mặt nạ Layout cổng AOI21 đạt 0 lỗi DRC và LVS MATCH.
@@ -97,8 +97,8 @@ Thay vào đó, cấu trúc **Cổng phức hợp AOI21 (And-Or-Invert 2-1)** t�
 ```
 
 *Sơ đồ nguyên lý tế bào AOI21_X1 và Chuỗi đệm Inverter tối ưu:*
-- [aoi21_schematic.png](file:///d:/tam/VLSI_Spice/02%20-%20Student%20Workbook/images/aoi21_schematic.png)
-- [buffer_chain_schematic.png](file:///d:/tam/VLSI_Spice/02%20-%20Student%20Workbook/images/buffer_chain_schematic.png)
+- [aoi21_schematic.png](images/aoi21_schematic.png)
+- [buffer_chain_schematic.png](images/buffer_chain_schematic.png)
 
 ---
 
@@ -172,8 +172,8 @@ $$p_{AOI21} = \frac{36\lambda}{16\lambda} = \mathbf{2,250} \quad (p_{AOI21} \app
 
 ### 3.5 Tối ưu Hóa Chuỗi Đệm Inverter (Inverter Buffer Chain)
 
-Khi một cổng logic cần lái tải dung cực lớn (ví dụ đường bus dài trên chip, chân I/O Pad $C_L = 1\,\text{pF}$):
-- Nếu lái trực tiếp bằng Inverter cơ sở $1\times$ ($C_{in} \approx 20\,\text{fF}$): Tỉ số nỗ lực điện $H = C_L / C_{in} = 50$. Trễ danh định: $D = 1 \times 50 + 1 = 51\,\tau$.
+Khi một cổng logic cần lái tải dung lớn (ví dụ đường bus dài trên chip $C_L = 570\,\text{fF}$):
+- Nếu lái trực tiếp bằng Inverter cơ sở $1\times$ ($C_{in} \approx 11,4\,\text{fF}$ theo §2.1 và Bài 1): Tỉ số nỗ lực điện $H = C_L / C_{in} = 570 / 11,4 = 50$. Trễ danh định: $D = 1 \times 50 + 1 = 51\,\tau$.
 - **Chèn chuỗi $N$ tầng Inverter:**
   * Nỗ lực tối ưu mỗi tầng: $\hat{f} = H^{1/N} = 50^{1/N}$.
   * Tổng thời gian trễ: $D = N(\hat{f} + p_{inv})\tau = N(50^{1/N} + 1)\tau$.
@@ -182,11 +182,11 @@ Khi một cổng logic cần lái tải dung cực lớn (ví dụ đường bus
 | :---: | :---: | :---: | :--- | :--- |
 | **$N = 1$** | $50,00$ | $51,00\,\tau$ | Lái trực tiếp | Tầng 1 ($1,0\times$): $4\lambda / 12\lambda$ ($1,2\,\mu\text{m} / 3,6\,\mu\text{m}$) |
 | **$N = 2$** | $7,07$ | $16,14\,\tau$ | Chậm hơn +14,8% | Tầng 2 ($7,1\times$): $28\lambda / 85\lambda$ |
-| **$N = 3$** | **$3,68$** | **$14,05\,\tau$** | **Tối ưu cực tiểu (100%)** | Tầng 1: $1\times$; Tầng 2: $3,68\times$ ($15\lambda / 44\lambda$); Tầng 3: $13,57\times$ ($54\lambda / 163\lambda$) |
+| **$N = 3$** | **$3,68$** | **$14,05\,\tau$** | **Tối ưu (nhỏ nhất)** | Tầng 1: $1\times$; Tầng 2: $3,68\times$ ($15\lambda / 44\lambda$); Tầng 3: $13,57\times$ ($54\lambda / 163\lambda$) |
 | **$N = 4$** | $2,66$ | $14,64\,\tau$ | Chậm hơn +4,2% | Tầng 1: $1\times$; Tầng 2: $2,66\times$; Tầng 3: $7,07\times$; Tầng 4: $18,8\times$ |
 | **$N = 5$** | $2,19$ | $15,93\,\tau$ | Chậm hơn +13,4% | Quá nhiều tầng, tốn diện tích và công suất |
 
-$\implies$ **Kết luận:** Chuỗi đệm 3 tầng ($N=3$) giúp giảm thời gian trễ từ $51,0\,\tau$ xuống còn $14,05\,\tau$, tức **giảm trễ $\approx 72,5$% (tốc độ nhanh hơn $3,63$ lần)**!
+$\implies$ **Kết luận:** Với $H = 50$, chuỗi đệm 3 tầng ($N=3$) giúp giảm thời gian trễ từ $51,0\,\tau$ xuống còn $14,05\,\tau$, tức **giảm trễ $\approx 72,5$% (tốc độ nhanh hơn $3,63$ lần)**. *(Trong phần In-lab Ex3.3 với tải $C_L = 1,0\,\text{pF} \implies H \approx 87,7$, sinh viên hãy đo thực tế chuỗi 3 tầng và nhận xét xem $N=3$ hay $N=4$ tối ưu hơn).*
 
 ---
 
@@ -410,8 +410,8 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 - Phương trình hồi quy tuyến tính: $t_{pd}(h) = (\text{Slope}) \cdot h + (\text{Intercept})$
   $$t_{pd}(h) = \text{....................} \cdot h + \text{....................} \quad (\text{ps})$$
 - Hằng số trễ Inverter chuẩn đo được: $\tau =$ `....................` ps
-- Nỗ lực logic thực nghiệm: $g_{meas,A} = \text{Slope} / \tau =$ `....................` *(Dự đoán Pre-lab: 2,00)*
-- Trễ ký sinh thực nghiệm: $p_{meas} = \text{Intercept} / \tau =$ `....................` *(Dự đoán Pre-lab: 2,25)*
+- Nỗ lực logic thực nghiệm: $g_{meas,A} = \text{Slope} / \tau =$ `....................` *(Giá trị lý thuyết §3.3: 2,00)*
+- Trễ ký sinh thực nghiệm: $p_{meas} = \text{Intercept} / \tau =$ `....................` *(Giá trị lý thuyết §3.3: 2,25)*
 
 #### c. Kết quả Thực nghiệm Tối ưu Chuỗi đệm Lái tải Nặng $C_L = 1\,\text{pF}$:
 
@@ -505,11 +505,11 @@ Bảng đối chuẩn kỹ thuật giúp sinh viên tự rà soát kết quả t
 
 | Tiêu chí đánh giá | Trọng số | Chuẩn đầu ra | Mức Xuất sắc (8.5 – 10) | Mức Khá (7.0 – 8.4) | Mức Đạt (5.0 – 6.9) | Mức Không đạt (< 5.0) |
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
-| **1. Chuẩn bị Pre-lab** | **20%** | CLO1 | Tính toán chính xác 100% kích thước và $g, p$ cho OAI21; giải bài toán buffer chain $F=64$ chính xác; vẽ đúng Stick diagram $C-A-B$. | Tính đúng các công thức chính; bài toán buffer chain đúng; Stick diagram đúng nguyên lý. | Tính toán còn sai lệch số học; Stick diagram vẽ sơ sài, thiếu tiếp xúc Taps. | Không làm Pre-lab hoặc sao chép bài người khác. |
+| **1. Chuẩn bị Pre-lab** | **20%** | CLO1 | Tính toán chính xác kích thước và $g, p$ cho OAI21; giải bài toán buffer chain $F=64$ chính xác; vẽ đúng Stick diagram $C-A-B$. | Tính đúng các công thức chính; bài toán buffer chain đúng; Stick diagram đúng nguyên lý. | Tính toán còn sai lệch số học; Stick diagram vẽ sơ sài, thiếu tiếp xúc Taps. | Không làm Pre-lab hoặc sao chép bài người khác. |
 | **2. Schematic & Chân trị AOI21** | **20%** | CLO2 | Dựng Schematic chuẩn kích thước, 0 lỗi F5; kiểm chứng đủ 8 trạng thái logic sạch sẽ, xử lý tốt glitch. | Dựng đúng mạch; kiểm chứng được 8 trạng thái logic; thao tác SPICE tương đối tốt. | Dựng được mạch nhưng kết nối còn cảnh báo F5; đo chân trị còn nhầm lẫn. | Không dựng được mạch hoặc sơ đồ báo lỗi cú pháp. |
 | **3. Đo Logical Effort $g$ & $p$** | **20%** | CLO2 | Thiết lập đúng testbench kép với `INV_X1`; quét đủ các mức tải; trích xuất thực nghiệm $g_{meas}$ và $p_{meas}$ khớp lý thuyết trong sai lệch $\le 15$%. | Thiết lập được testbench; đo được trễ nhưng thao tác hồi quy còn chậm. | Đo trễ thủ công; hệ số $g_{meas}$ sai lệch nhiều do chưa chuẩn hóa đúng theo $h$. | Không đo được Logical Effort hoặc số liệu phi lý. |
 | **4. Tối ưu Chuỗi đệm** | **15%** | CLO2 | Hiện thực chuẩn xác chuỗi đệm 3 tầng; chứng minh thực nghiệm trễ giảm $> 3$ lần so với lái trực tiếp 1X; phân tích rõ sườn xung. | Thiết kế được chuỗi đệm 3 tầng; đo được độ giảm trễ nhưng tính toán kích thước tầng còn làm tròn lệch. | Lắp ráp được chuỗi đệm nhưng trễ đo đạc chưa tối ưu; thao tác đo lúng túng. | Không hiện thực được bài toán chuỗi đệm. |
-| **5. Mask Layout, DRC & LVS** | **15%** | CLO4 | Layout AOI21 tối ưu dải khuếch tán $C-A-B$, khoảng cách Poly $\ge 6\lambda$ qua contact; 0 lỗi DRC; LVS MATCH 100% độc lập. | Layout đúng chuẩn, 0 lỗi DRC; LVS match sau 1 lần chỉnh sửa nhỏ nhãn chân. | Layout cồng kềnh, vi phạm một vài lỗi DRC khoảng cách nhưng tự sửa được; LVS match. | Vi phạm nhiều lỗi DRC nghiêm trọng; LVS không match; bỏ dở layout. |
+| **5. Mask Layout, DRC & LVS** | **15%** | CLO4 | Layout AOI21 tối ưu dải khuếch tán $C-A-B$, khoảng cách Poly $\ge 6\lambda$ qua contact; 0 lỗi DRC; LVS MATCH độc lập. | Layout đúng chuẩn, 0 lỗi DRC; LVS match sau 1 lần chỉnh sửa nhỏ nhãn chân. | Layout cồng kềnh, vi phạm một vài lỗi DRC khoảng cách nhưng tự sửa được; LVS match. | Vi phạm nhiều lỗi DRC nghiêm trọng; LVS không match; bỏ dở layout. |
 | **6. Báo cáo, Đối sánh & Vấn đáp** | **10%** | CLO1, CLO4 | Báo cáo đầy đủ, số liệu trung thực; trả lời xuất sắc 3 câu hỏi biện luận chuyên sâu và câu hỏi vấn đáp tại bàn của giảng viên. | Điền đủ số liệu; trả lời đúng các câu hỏi lý thuyết chính. | Báo cáo hoàn thành nhưng phần biện luận ưu thế ngõ C còn sơ sài. | Báo cáo để trống nhiều phần; không trả lời được vấn đáp. |
 
 ---
@@ -518,5 +518,5 @@ Bảng đối chuẩn kỹ thuật giúp sinh viên tự rà soát kết quả t
 
 1. **Giáo trình chính:** I. Sutherland, R. F. Sproull, D. M. Harris, *Logical Effort: Designing Fast CMOS Circuits*, Morgan Kaufmann, 1999 (Chương 1: Introduction; Chương 3: Designing Combinational Gates).
 2. **Sách tham khảo chuẩn:** J. M. Rabaey, A. Chandrakasan, B. Nikolić, *Digital Integrated Circuits: A Design Perspective*, 2nd ed., Prentice Hall, 2003 (Chương 6: Designing Combinational Logic Gates in CMOS).
-3. **Thư viện mô hình:** MOSIS SCMOS Submicron C5N 0.5µm Model Parameters ([C5_models.txt](file:///d:/tam/VLSI_Spice/04%20-%20Models_and_Libraries/C5_models.txt)).
+3. **Thư viện mô hình:** MOSIS SCMOS Submicron C5N 0.5µm Model Parameters (`C5_models.txt`).
 4. **Tài liệu công cụ:** Electric VLSI Design System User Manual, Version 9.07+, Static Free Software.

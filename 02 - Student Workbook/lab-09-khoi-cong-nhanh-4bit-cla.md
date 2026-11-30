@@ -23,7 +23,7 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 
 | Hạng mục | Chi tiết |
 |---|---|
-| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1).<br>- Tế bào Cổng truyền `tg_gate` (Bài 4 — hoặc bản dựng sẵn trong gói thư viện).<br>- Khối Full Adder `mirror_adder_1b` (Bài 6, dùng ghép chuỗi 4-bit RCA để đối sánh).<br>- Thư viện mô hình SPICE: `04 - Models_and_Libraries/C5_models.txt` (NMOS: `N`, PMOS: `P`). |
+| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1).<br>- Tế bào Cổng truyền `tg_gate` (Bài 4 — hoặc bản dựng sẵn trong gói thư viện).<br>- Khối Full Adder `mirror_adder_1b` (Bài 6, dùng ghép chuỗi 4-bit RCA để đối sánh).<br>- Thư viện mô hình SPICE: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0) (NMOS: `N`, PMOS: `P`). |
 | **Sản phẩm bàn giao cuối buổi** | - Tế bào `pg_cell{sch}`, `clg_4b{sch}`, `sum_cell{sch}` và khối tích hợp `cla_adder_4b{sch}`.<br>- Kết quả kiểm chứng 6 tổ hợp chức năng tĩnh và số đo trễ 4 đường ($C_0 \to C_4$, $C_0 \to S_3$, $A/B \to C_4$, $A/B \to S_3$).<br>- Bảng đối sánh trực tiếp giữa CLA 4-bit và RCA 4-bit cùng điều kiện. |
 | **Kế thừa cho các bài sau** | - Phương án bộ cộng tốc độ cao tùy chọn nâng cao cho **Bài 10 (Capstone ALU 4-bit)** (Bài 10 chuẩn sử dụng `full_adder_1b` từ Bài 6; Bài 9 là đề tài tự chọn/nâng cao). |
 
@@ -253,4 +253,4 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 1. N. H. E. Weste & D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th Ed., Addison-Wesley (Chương 11: Datapath Subsystems — Carry Lookahead Adders).
 2. J. M. Rabaey, A. Chandrakasan & B. Nikolic, *Digital Integrated Circuits: A Design Perspective*, 2nd Ed., Prentice Hall (Chương 11: Designing Arithmetic Building Blocks).
 3. R. Jacob Baker, *CMOS: Circuit Design, Layout, and Simulation*, 3rd Ed., Wiley-IEEE Press.
-4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `04 - Models_and_Libraries/C5_models.txt`.
+4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0).

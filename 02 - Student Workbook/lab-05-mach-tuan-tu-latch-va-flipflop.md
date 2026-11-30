@@ -27,7 +27,7 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 
 | Hạng mục | Chi tiết |
 |---|---|
-| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1) và số đo trễ $t_{pd,inv}$ của sinh viên.<br>- Tế bào Cổng truyền `tg_gate` (Bài 4 — hoặc sử dụng tệp `tg_gate` dựng sẵn trong gói thư viện Lab 5 nếu không thực hành Bài 4 độc lập) và số đo trễ $t_{pd,tg}$.<br>- Thư viện mô hình SPICE: `04 - Models_and_Libraries/C5_models.txt` (NMOS: `N`, PMOS: `P`). |
+| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1) và số đo trễ $t_{pd,inv}$ của sinh viên.<br>- Tế bào Cổng truyền `tg_gate` (Bài 4 — hoặc sử dụng tệp `tg_gate` dựng sẵn trong gói thư viện Lab 5 nếu không thực hành Bài 4 độc lập) và số đo trễ $t_{pd,tg}$.<br>- Thư viện mô hình SPICE: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0) (NMOS: `N`, PMOS: `P`). |
 | **Sản phẩm bàn giao cuối buổi** | - Tế bào D-Latch `dlatch_x1{sch}` và `dlatch_x1{ic}` ($10$ transistor).<br>- Tế bào D-Flip-Flop Master-Slave `dff_ms_x1{sch}` và `dff_ms_x1{ic}` ($22$ transistor).<br>- Tệp mô phỏng LTspice (.raw/.log) đo $t_{pd(D\to Q)}$ của Latch; $t_{c-q}$ (LH, HL), đồ thị quét $t_{setup}$ (sườn lên/xuống), ngưỡng $t_{hold}$ và dạng sóng Metastability của DFF. |
 | **Kế thừa cho các bài sau** | - `dff_ms_x1{ic}` và bảng thông số định thời ($t_{c-q}, t_{setup}, t_{hold}$) dùng để tính ngân sách thời gian $T_{clk}$ cho **Bài 10 (Capstone ALU 4-bit)**. |
 
@@ -142,7 +142,7 @@ Mạch chốt D tĩnh gồm 2 cổng truyền ($TG_1, TG_2$) và 3 Inverter ($I_
 
 ### Ex5.2: Mô phỏng Kiểm chứng D-Latch trên LTspice
 
-1. Xuất Netlist của `dlatch_x1`, thêm `.include "04 - Models_and_Libraries/C5_models.txt"`, nguồn `Vdd = 5.0V`, tải `CL q 0 50fF`.
+1. Xuất Netlist của `dlatch_x1`, thêm `.include "C5_models.txt"`, nguồn `Vdd = 5.0V`, tải `CL q 0 50fF`.
 2. Cấp kích thích để `D` đổi mức **ít nhất 1 lần trong pha trong suốt (`clk = 5V`)** và **1 lần trong pha chốt (`clk = 0V`)**:
    ```spice
    Vclk   clk   0 PULSE(0 5.0 20n 0.1n 0.1n 20n 40n)
@@ -333,4 +333,4 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 1. N. H. E. Weste & D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th Ed., Addison-Wesley (Chương 10: Sequential Circuit Design — Latches, Flip-Flops, Timing & Metastability).
 2. J. M. Rabaey, A. Chandrakasan & B. Nikolic, *Digital Integrated Circuits: A Design Perspective*, 2nd Ed., Prentice Hall (Chương 7: Designing Sequential Logic Circuits).
 3. R. Jacob Baker, *CMOS: Circuit Design, Layout, and Simulation*, 3rd Ed., Wiley-IEEE Press (Hướng dẫn mô phỏng LTspice và Electric VLSI).
-4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `04 - Models_and_Libraries/C5_models.txt`.
+4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0).

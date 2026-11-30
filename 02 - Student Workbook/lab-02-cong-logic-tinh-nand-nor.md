@@ -7,7 +7,7 @@
 **Thời lượng:** 135 phút (3 tiết tiêu chuẩn trên phòng máy) + Tự học Pre-lab & Hoàn thiện Post-lab  
 **Công cụ sử dụng:** Electric VLSI Design System (v9.07+), LTspice XVII / LTspice 2025  
 **Công nghệ tham chiếu:** MOSIS SCMOS SUBMICRON C5N 0.5µm ($\lambda_{DR} = 0,30\,\mu\text{m}$, 3 Metal layers, $V_{DD} = 5,0\,\text{V}$)  
-**Thư mục làm việc chuẩn:** `D:\lab_vlsi\lab02_MSSV_HoTen\`  
+**Thư mục làm việc chuẩn:** `lab02_MSSV_HoTen\`  
 ---
 
 ## 1. MỤC TIÊU BÀI THỰC HÀNH
@@ -26,12 +26,12 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 ## 2. KẾ THỪA VÀ SẢN PHẨM BÀN GIAO
 
 ### 2.1 Kế thừa từ Bài 0 và Bài 1
-- **Thư viện mô hình MOSFET:** Tệp mô hình MOSIS C5N Level 3 [C5_models.txt](file:///d:/tam/VLSI_Spice/04%20-%20Models_and_Libraries/C5_models.txt) ($V_{DD} = 5,0\,\text{V}, V_{tn0} = 0,70\,\text{V}, |V_{tp0}| = 0,80\,\text{V}, K'_n = 120\,\mu\text{A/V}^2, K'_p = 40\,\mu\text{A/V}^2$).
+- **Thư viện mô hình MOSFET:** Tệp mô hình MOSIS C5N Level 3 `C5_models.txt` ($V_{DD} = 5,0\,\text{V}, V_{tn0} = 0,70\,\text{V}, |V_{tp0}| = 0,80\,\text{V}, K'_n = 120\,\mu\text{A/V}^2, K'_p = 40\,\mu\text{A/V}^2$).
 - **Tế bào chuẩn Inverter cơ sở (`INV_X1`):** $W_n = 4\lambda_{DR} = 1,20\,\mu\text{m}$, $W_p = 12\lambda_{DR} = 3,60\,\mu\text{m}$, $L = 2\lambda_{DR} = 0,60\,\mu\text{m}$, điện trở dẫn danh định $R_{on,n0} \approx 969\,\Omega, R_{on,p0} \approx 992\,\Omega$.
 - **Kỹ năng thiết kế & Kiểm chứng:** Thao tác vẽ Schematic, đóng gói Icon, tạo Layout, kiểm tra DRC, NCC LVS và trích xuất PEX trong Electric VLSI kết hợp mô phỏng LTspice.
 
 ### 2.2 Sản phẩm bàn giao sau buổi thực hành
-1. **Thư viện Electric:** `D:\lab_vlsi\lab02_MSSV_HoTen\lab02_MSSV.jelib` chứa đủ các cell:
+1. **Thư viện Electric:** `lab02_MSSV_HoTen\lab02_MSSV.jelib` chứa đủ các cell:
    - `nand2_x1{sch}`: Sơ đồ nguyên lý cổng NAND2 2 ngõ vào.
    - `nand2_x1{ic}`: Icon ký hiệu cổng NAND2 chuẩn IEEE.
    - `nand2_x1{lay}`: Mặt nạ Layout cổng NAND2 đạt 0 lỗi DRC và 100% LVS MATCH.
@@ -79,8 +79,8 @@ Theo định lý De Morgan:
 ```
 
 *Sơ đồ nguyên lý chuẩn của tế bào NAND2 và NOR2. Xem chi tiết hình ảnh đồ họa tại:*
-- [nand2_schematic.png](file:///d:/tam/VLSI_Spice/02%20-%20Student%20Workbook/images/nand2_schematic.png)
-- [nor2_schematic.png](file:///d:/tam/VLSI_Spice/02%20-%20Student%20Workbook/images/nor2_schematic.png)
+- [nand2_schematic.png](images/nand2_schematic.png)
+- [nor2_schematic.png](images/nor2_schematic.png)
 
 ---
 
@@ -211,20 +211,21 @@ Khi thiết kế Layout cho tế bào logic nhiều transistor, nếu sắp xế
 > [!IMPORTANT]
 > Toàn bộ nội dung chuẩn bị Pre-lab phải được sinh viên tính toán và vẽ hoàn chỉnh vào vở hoặc Phiếu báo cáo trước khi bước vào phòng thực hành. Cán bộ hướng dẫn sẽ kiểm tra và ký xác nhận ở 15 phút đầu giờ.
 
-### Câu hỏi 1: Tính toán Tham số Kích thước và Điện trở Kéo
-1. Điền các công thức và giá trị tính toán cho bảng kích thước của cổng NAND2 và NOR2:
+### Câu hỏi 1: Tính toán Tham số Kích thước và Điện trở Kéo cho NAND3 / NOR3
+*(Lưu ý: Phần Lý thuyết §3.2–3.3 minh họa cho cổng 2 ngõ vào `nand2`/`nor2`; ở Pre-lab này sinh viên tự tính cho cổng **3 ngõ vào** `nand3_x1` và `nor3_x1` để tránh chép lại kết quả).*
+1. Điền các công thức và giá trị tính toán cho bảng kích thước của cổng `nand3_x1` (3 NMOS nối tiếp, 3 PMOS song song) và `nor3_x1` (3 PMOS nối tiếp, 3 NMOS song song):
    - Chiều dài kênh cho mọi transistor: $L = 2\lambda_{DR} = 0,60\,\mu\text{m}$.
-   - Kích thước $(W/L)$ theo $\lambda_{DR}$ và theo $\mu\text{m}$ cho 4 transistor của `nand2_x1` và 4 transistor của `nor2_x1`.
+   - Kích thước $(W/L)$ theo $\lambda_{DR}$ và theo $\mu\text{m}$ để có điện trở tương đương Inverter chuẩn `inv_x1`.
    - Tính điện trở dẫn hiệu dụng trường hợp xấu nhất: $R_{eq,N}$ và $R_{eq,P}$.
-2. Tính tổng chiều rộng kênh $\sum W$ của mỗi cổng và tỉ lệ chênh lệch $\frac{\sum W_{NOR2} - \sum W_{NAND2}}{\sum W_{NAND2}} \times 100$%.
+2. Tính tổng chiều rộng kênh $\sum W$ của mỗi cổng (`nand3_x1` vs `nor3_x1`) và tỉ lệ chênh lệch phần trăm.
 3. Tính điện dung ngõ vào tương đối $C_{in}$ cho từng chân ngõ vào (theo tỉ số với $C_{in,inv}$) và suy ra hệ số Logical Effort $g$ của mỗi cổng.
 
 ### Câu hỏi 2: Ước lượng Thời gian Trễ Lý thuyết ($C_L = 50\,\text{fF}$ và $C_L = 10\,\text{fF}$)
 1. Áp dụng công thức trễ $t_{pd} = \ln(2) \cdot R_{eq} \cdot C_L \approx 0,693 \cdot R_{eq} \cdot C_L$:
-   - Với NAND2: Tính $t_{pHL}$, $t_{pLH,worst}$ (1 PMOS dẫn), $t_{pLH,best}$ (2 PMOS cùng dẫn) và $t_{pd,worst}$ tại $C_L = 50\,\text{fF}$.
-   - Với NOR2: Tính $t_{pLH}$, $t_{pHL,worst}$ (1 NMOS dẫn), $t_{pHL,best}$ (2 NMOS cùng dẫn) và $t_{pd,worst}$ tại $C_L = 50\,\text{fF}$.
-2. So sánh $t_{pd,worst}$ giữa NAND2 và NOR2 tại tải $50\,\text{fF}$ và giải thích ý nghĩa của kết quả so sánh.
-3. Dự đoán độ tăng trễ $\Delta t_{pHL}$ của NAND2 khi kích ngõ B so với kích ngõ A theo mô hình Elmore với $C_{int} \approx 5\,\text{fF}$ ở hai mức tải: $C_L = 50\,\text{fF}$ và $C_L = 10\,\text{fF}$.
+   - Với `nand3_x1`: Tính $t_{pHL}$, $t_{pLH,worst}$ (1 PMOS dẫn), $t_{pLH,best}$ (3 PMOS cùng dẫn) và $t_{pd,worst}$ tại $C_L = 50\,\text{fF}$.
+   - Với `nor3_x1`: Tính $t_{pLH}$, $t_{pHL,worst}$ (1 NMOS dẫn), $t_{pHL,best}$ (3 NMOS cùng dẫn) và $t_{pd,worst}$ tại $C_L = 50\,\text{fF}$.
+2. So sánh $t_{pd,worst}$ giữa `nand3_x1` và `nor3_x1` tại tải $50\,\text{fF}$ và giải thích ý nghĩa của kết quả so sánh.
+3. Dự đoán độ tăng trễ $\Delta t_{pHL}$ của `nand2` khi kích ngõ B so với kích ngõ A theo mô hình Elmore với $C_{int} \approx 5\,\text{fF}$ ở hai mức tải: $C_L = 50\,\text{fF}$ và $C_L = 10\,\text{fF}$.
 
 ### Câu hỏi 3: Đồ thị Euler và Bản vẽ Stick Diagram
 1. Vẽ đồ thị mạng PUN và PDN cho cổng NAND2 và NOR2.
@@ -252,7 +253,7 @@ Viết các khối lệnh kích thích nguồn và câu lệnh `.MEAS` trong LTs
 | **15 – 45'** | 30 phút | **Ex2.1:** Dựng Schematic `nand2_x1{sch}`, gán Export, xuất SPICE quét VTC và đo ngưỡng $V_M$ (1 ngõ vs 2 ngõ). | Đo đúng $V_M$; sơ đồ sạch 0 warning F5. |
 | **45 – 75'** | 30 phút | **Ex2.2:** Mô phỏng quá độ Transient cổng NAND2, đo trễ 3 kịch bản ở 2 mức tải $C_L = 50\,\text{fF}$ và $10\,\text{fF}$. | Đọc đủ $t_{pHL}, t_{pLH}$ bằng `.MEAS`, ghi số liệu. |
 | **75 – 100'** | 25 phút | **Ex2.3:** Dựng Schematic `nor2_x1{sch}`, mô phỏng đo trễ sườn lên/sườn xuống trường hợp xấu nhất/tốt nhất. | Sơ đồ NOR2 chuẩn $W_p = 24\lambda$, đo đủ số liệu. |
-| **100 – 125'** | 25 phút | **Ex2.4:** Thiết kế Layout `nand2_x1{lay}`, kiểm tra DRC đạt 0 lỗi, chạy NCC LVS đạt "MATCH 100%". | Cửa sổ NCC thông báo so khớp đồng bộ. |
+| **100 – 125'** | 25 phút | **Ex2.4:** Thiết kế Layout `nand2_x1{lay}`, kiểm tra DRC đạt 0 lỗi, chạy NCC LVS đạt "MATCH". | Cửa sổ NCC thông báo so khớp đồng bộ. |
 | **125 – 135'** | 10 phút | Nghiệm thu sản phẩm tại bàn, ký sổ thực hành, lưu trữ dữ liệu và dọn dẹp vệ sinh phòng máy. | Chữ ký nghiệm thu In-lab của Giảng viên. |
 
 ---
@@ -289,7 +290,7 @@ Viết các khối lệnh kích thích nguồn và câu lệnh `.MEAS` trong LTs
 ---
 
 ### 6.2 Bài tập Ex2.2: Khảo sát Trễ Quá độ và Hiệu ứng Nút nội trên NAND2
-1. Thiết lập nguồn xung vuông tần số $50\,\text{MHz}$ (`PULSE(0 5.0 0 100p 100p 9.9n 20n)`) và cấu hình mô phỏng quá độ: `.tran 1p 40n`.
+1. Thiết lập nguồn xung vuông tần số $50\,\text{MHz}$ (`PULSE(0 5.0 0 100p 100p 9.9n 20n)`) và cấu hình mô phỏng quá độ: `.tran 0 40n 0 1p`.
 2. **Khảo sát tại mức tải tiêu chuẩn $C_L = 50\,\text{fF}$:**
    - **Ca 1 (Ngõ vào $A$ chuyển mạch, $B = 5,0\,\text{V}$ static):**
      Sử dụng lệnh `.meas` đo trễ sườn xuống $t_{pHL(A)}$ và trễ sườn lên $t_{pLH(A)}$.
@@ -340,7 +341,7 @@ Viết các khối lệnh kích thích nguồn và câu lệnh `.MEAS` trong LTs
 7. Đặt tiếp xúc phân cực phiến: $N^+$-Well Tap nối lên `vdd` và $P^+$-Substrate Tap nối xuống `gnd`.
 8. Gán đầy đủ 5 nhãn chân Export trên lớp kim loại tương ứng (`A`, `B`, `out`, `vdd`, `gnd`).
 9. Nhấn phím `F5` kiểm tra DRC. Khắc phục toàn bộ các lỗi hình học để đạt **0 errors found**.
-10. Chạy công cụ NCC LVS (*Tools -> NCC -> Schematic and Layout Comparison*). Đối chiếu cell `nand2_x1{lay}` với `nand2_x1{sch}`. Xác nhận kết quả hiển thị thông báo **"MATCH 100%"**.
+10. Chạy công cụ NCC LVS (*Tools -> NCC -> Schematic and Layout Comparison*). Đối chiếu cell `nand2_x1{lay}` với `nand2_x1{sch}`. Xác nhận kết quả hiển thị thông báo **"MATCH"**.
 
 ---
 
@@ -349,7 +350,7 @@ Viết các khối lệnh kích thích nguồn và câu lệnh `.MEAS` trong LTs
 ### 7.1 Hoàn thiện Layout Cổng NOR2 & Trích xuất Ký sinh PEX
 1. **Thiết kế Layout `nor2_x1{lay}`:**
    - Bố trí 2 PMOS nối tiếp ở hàng P-Active ($W_p = 24\lambda_{DR}$) và 2 NMOS song song ở hàng N-Active ($W_n = 4\lambda_{DR}$).
-   - Chạy kiểm tra DRC đạt 0 lỗi và chạy NCC LVS đạt "MATCH 100%".
+   - Chạy kiểm tra DRC đạt 0 lỗi và chạy NCC LVS đạt "MATCH".
 2. **Trích xuất ký sinh PEX & Đo đạc Post-layout:**
    - Bật tùy chọn trích xuất tụ ký sinh trong Electric, xuất file Netlist Post-layout cho cả `nand2_x1` và `nor2_x1`.
    - Chạy mô phỏng quá độ tại $C_L = 50\,\text{fF}$ và đo đạc độ tăng trễ hậu thiết kế (Post-layout vs Pre-layout).
@@ -363,10 +364,10 @@ Sinh viên hoàn thành bảng tổng hợp sau vào Báo cáo kỹ thuật:
 | **Tổng bề rộng kênh $\sum W$** | $40\lambda_{DR}$ ($12,0\,\mu\text{m}$) | $56\lambda_{DR}$ ($16,8\,\mu\text{m}$) | +40,0% | NOR2 tốn diện tích silicon hơn |
 | **Điện dung ngõ vào Pin A ($C_{in}$)** | $20\lambda_{DR} \cdot C'$ | $28\lambda_{DR} \cdot C'$ | +40,0% | NOR2 nặng tải hơn cho tầng trước |
 | **Hệ số Logical Effort ($g$)** | $1,250$ ($5/4$) | $1,750$ ($7/4$) | +40,0% | NAND2 tối ưu hơn trên đường truyền |
-| **Diện tích Layout ($W \times H$)** | `..............` $\mu\text{m}^2$ | `..............` $\mu\text{m}^2$ | `..............` $$% | So sánh kích thước mặt nạ thực tế |
-| **Trễ trung bình Pre-layout ($t_{pd}$)** | `..............` ps | `..............` ps | `..............` $$\text{ pct} | Tại tải ngoài $C_L = 50\,\text{fF}$ |
-| **Trễ trung bình Post-layout ($t_{pd}$)** | `..............` ps | `..............` ps | `..............` $$% | Sau khi trích xuất ký sinh PEX |
-| **Độ tăng trễ Post-layout ($\Delta t_{pd}$)** | `..............` $$\text{ pct} | `..............` $$% | `..............` | Ảnh hưởng của tụ ký sinh cực má |
+| **Diện tích Layout ($W \times H$)** | `..............` $\mu\text{m}^2$ | `..............` $\mu\text{m}^2$ | `..............` % | So sánh kích thước mặt nạ thực tế |
+| **Trễ trung bình Pre-layout ($t_{pd}$)** | `..............` ps | `..............` ps | `..............` % | Tại tải ngoài $C_L = 50\,\text{fF}$ |
+| **Trễ trung bình Post-layout ($t_{pd}$)** | `..............` ps | `..............` ps | `..............` % | Sau khi trích xuất ký sinh PEX |
+| **Độ tăng trễ Post-layout ($\Delta t_{pd}$)** | `..............` % | `..............` % | `..............` | Ảnh hưởng của tụ ký sinh cực má |
 
 ### 7.3 Câu hỏi Phân tích Chuyên sâu Post-lab
 1. **Ưu thế của cổng NAND trong công nghiệp:**  
@@ -415,9 +416,9 @@ Bảng đối chuẩn kỹ thuật giúp sinh viên tự rà soát kết quả t
 | STT | Hạng mục kiểm tra kỹ thuật | Tiêu chí đạt chuẩn | Trạng thái (Đạt / Chưa đạt) |
 | :---: | :--- | :--- | :---: |
 | 1 | **Schematic NAND2 & NOR2** | 0 lỗi DRC kết nối mạng; gán đủ 5 Export; Icon chuẩn IEEE. | `[        ]` |
-| 2 | **Ngưỡng chuyển mạch $V_M$ NAND2** | Quét 1 ngõ: $2,42 - 2,52\,\text{V}$; Quét 2 ngõ chung: dời lên $2,65 - 2,78\,\text{V}$. | `[        ]` |
-| 3 | **Trễ quá độ Pre-layout ($C_L = 50\,\text{fF}$)** | $t_{pHL}, t_{pLH}$ trường hợp xấu nhất nằm trong dải $45 - 65\,\text{ps}$. | `[        ]` |
-| 4 | **Hiệu ứng nút nội $X_n$ ở $C_L = 10\,\text{fF}$** | Trễ $t_{pHL}$ khi kích ngõ B chậm hơn ngõ A từ 15% đến 25%. | `[        ]` |
+| 2 | **Ngưỡng chuyển mạch $V_M$ NAND2** | Quét 1 ngõ khớp dự đoán; Quét 2 ngõ chung dịch lên so với quét 1 ngõ (khớp bảng đối chuẩn giảng viên). | `[        ]` |
+| 3 | **Trễ quá độ Pre-layout ($C_L = 50\,\text{fF}$)** | Đo đủ $t_{pHL}, t_{pLH}$ trường hợp xấu nhất và tốt nhất (sai lệch so với đối chuẩn $\le 15$%). | `[        ]` |
+| 4 | **Hiệu ứng nút nội $X_n$ ở $C_L = 10\,\text{fF}$** | Trễ $t_{pHL}$ khi kích ngõ B lớn hơn khi kích ngõ A và rõ nét hơn ở tải $10\,\text{fF}$ so với $50\,\text{fF}$. | `[        ]` |
 | 5 | **Mặt nạ Layout NAND2** | Chiều cao $40\lambda_{DR}$; ray nguồn $\ge 6\lambda_{DR}$; khoảng cách Poly $\ge 6\lambda_{DR}$ qua Contact. | `[        ]` |
 | 6 | **DRC & LVS NAND2** | DRC đạt **0 errors found**; LVS NCC báo **MATCH** đồng bộ. | `[        ]` |
 | 7 | **Báo cáo & Phân tích PPA** | Điền đủ các bảng số liệu, giải thích rõ cơ chế vật lý chênh lệch giữa NAND và NOR. | `[        ]` |
@@ -449,11 +450,11 @@ Bảng đối chuẩn kỹ thuật giúp sinh viên tự rà soát kết quả t
 
 | Tiêu chí đánh giá | Trọng số | Chuẩn đầu ra | Mức Xuất sắc (8.5 – 10) | Mức Khá (7.0 – 8.4) | Mức Đạt (5.0 – 6.9) | Mức Không đạt (< 5.0) |
 | :--- | :---: | :---: | :--- | :--- | :--- | :--- |
-| **1. Chuẩn bị Pre-lab** | **20%** | CLO1 | Tính toán chính xác 100% kích thước $W/L$, điện trở $R_{on}$, trễ lý thuyết; vẽ đúng đồ thị Euler và sơ đồ que Stick Diagram có chú thích lớp. | Tính đúng các công thức chính; sơ đồ que đúng cấu trúc nhưng chú thích chưa đầy đủ. | Tính toán còn sai lệch số học; sơ đồ que sơ sài, thiếu tiếp xúc Taps. | Không làm Pre-lab hoặc sao chép bài người khác. |
+| **1. Chuẩn bị Pre-lab** | **20%** | CLO1 | Tính toán chính xác kích thước $W/L$, điện trở $R_{on}$, trễ lý thuyết; vẽ đúng đồ thị Euler và sơ đồ que Stick Diagram có chú thích lớp. | Tính đúng các công thức chính; sơ đồ que đúng cấu trúc nhưng chú thích chưa đầy đủ. | Tính toán còn sai lệch số học; sơ đồ que sơ sài, thiếu tiếp xúc Taps. | Không làm Pre-lab hoặc sao chép bài người khác. |
 | **2. Schematic & VTC NAND2** | **20%** | CLO2 | Dựng Schematic chuẩn kích thước, 0 lỗi F5; đo chính xác $V_M$ ca 1 ngõ và 2 ngõ nối chung; giải thích đúng bản chất dời ngưỡng. | Dựng đúng mạch; đo được $V_M$; giải thích bản chất còn đôi chỗ chưa rõ. | Dựng được mạch nhưng thao tác đo $V_M$ chậm, cần trợ giúp. | Không dựng được mạch hoặc sơ đồ báo lỗi cú pháp. |
 | **3. Đo trễ & Hiệu ứng nút nội** | **20%** | CLO2 | Sử dụng thành thạo câu lệnh `.MEAS` khảo sát đủ 3 kịch bản; đo đạc và chỉ rõ độ lệch trễ nút nội ở cả 2 mức tải $50\,\text{fF}$ và $10\,\text{fF}$. | Đo đủ 3 kịch bản trễ ở $50\,\text{fF}$; quan sát được hiệu ứng nút nội. | Đo trễ thủ công bằng con trỏ do chưa viết được câu lệnh `.MEAS`. | Không đo được trễ hoặc số liệu sai lệch nghiêm trọng. |
 | **4. Schematic & Đo trễ NOR2** | **15%** | CLO2 | Dựng đúng NOR2 ($W_p = 24\lambda$); thiết lập đúng nguồn tĩnh $0\,\text{V}$; đo đủ trễ trường hợp xấu nhất và tốt nhất. | Dựng đúng NOR2; đo được trễ trường hợp xấu nhất. | Dựng được mạch nhưng nhầm lẫn kích thước hoặc đấu nhầm nguồn tĩnh. | Không hoàn thành mạch NOR2. |
-| **5. Physical Layout, DRC & LVS** | **15%** | CLO4 | Layout NAND2 gọn gàng, chia sẻ khuếch tán triệt để, khoảng cách Poly $\ge 6\lambda$; 0 lỗi DRC; LVS MATCH 100% độc lập. | Layout đúng chuẩn, 0 lỗi DRC; LVS match sau 1 lần chỉnh sửa nhỏ nhãn chân. | Layout cồng kềnh, vi phạm một vài lỗi DRC khoảng cách nhưng tự sửa được. | Vi phạm nhiều lỗi DRC nghiêm trọng; LVS không match; bỏ dở layout. |
+| **5. Physical Layout, DRC & LVS** | **15%** | CLO4 | Layout NAND2 gọn gàng, chia sẻ khuếch tán triệt để, khoảng cách Poly $\ge 6\lambda$; 0 lỗi DRC; LVS MATCH độc lập. | Layout đúng chuẩn, 0 lỗi DRC; LVS match sau 1 lần chỉnh sửa nhỏ nhãn chân. | Layout cồng kềnh, vi phạm một vài lỗi DRC khoảng cách nhưng tự sửa được. | Vi phạm nhiều lỗi DRC nghiêm trọng; LVS không match; bỏ dở layout. |
 | **6. Báo cáo, Đối sánh & Vấn đáp** | **10%** | CLO1, CLO4 | Bảng so sánh PPA hoàn chỉnh; trả lời xuất sắc 3 câu hỏi biện luận chuyên sâu và câu hỏi vấn đáp tại bàn của giảng viên. | Điền đủ số liệu; trả lời đúng các câu hỏi lý thuyết chính. | Báo cáo hoàn thành nhưng phần phân tích ưu thế của NAND còn sơ sài. | Báo cáo để trống nhiều phần; không trả lời được vấn đáp. |
 
 ---
@@ -462,5 +463,5 @@ Bảng đối chuẩn kỹ thuật giúp sinh viên tự rà soát kết quả t
 
 1. **Giáo trình chính:** J. M. Rabaey, A. Chandrakasan, B. Nikolić, *Digital Integrated Circuits: A Design Perspective*, 2nd ed., Prentice Hall, 2003 (Chương 6: Designing Combinational Logic Gates in CMOS).
 2. **Sách tham khảo chuẩn:** N. H. E. Weste, D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th ed., Addison-Wesley, 2011 (Chương 2: MOS Transistor Theory; Chương 9: Combinational Circuit Design).
-3. **Thư viện mô hình:** MOSIS SCMOS Submicron C5N 0.5µm Model Parameters ([C5_models.txt](file:///d:/tam/VLSI_Spice/04%20-%20Models_and_Libraries/C5_models.txt)).
+3. **Thư viện mô hình:** MOSIS SCMOS Submicron C5N 0.5µm Model Parameters (`C5_models.txt`).
 4. **Tài liệu công cụ:** Electric VLSI Design System User Manual, Version 9.07+, Static Free Software.

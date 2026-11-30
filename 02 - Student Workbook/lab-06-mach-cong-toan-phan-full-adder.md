@@ -23,7 +23,7 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 
 | Hạng mục | Chi tiết |
 |---|---|
-| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1): $W_n = 4\lambda = 1.2\,\mu\text{m}, W_p = 12\lambda = 3.6\,\mu\text{m}, L = 2\lambda = 0.6\,\mu\text{m}$.<br>- Tế bào Cổng truyền `tg_gate` (Bài 4 — hoặc bản dựng sẵn trong gói thư viện Lab 6).<br>- Thư viện mô hình SPICE: `04 - Models_and_Libraries/C5_models.txt` (NMOS: `N`, PMOS: `P`). |
+| **IP kế thừa từ các bài trước** | - Tế bào Inverter chuẩn `inv_x1` (Bài 1): $W_n = 4\lambda = 1.2\,\mu\text{m}, W_p = 12\lambda = 3.6\,\mu\text{m}, L = 2\lambda = 0.6\,\mu\text{m}$.<br>- Tế bào Cổng truyền `tg_gate` (Bài 4 — hoặc bản dựng sẵn trong gói thư viện Lab 6).<br>- Thư viện mô hình SPICE: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0) (NMOS: `N`, PMOS: `P`). |
 | **Sản phẩm bàn giao cuối buổi** | - Tế bào Mirror Adder `mirror_adder_1b{sch}` và `mirror_adder_1b{ic}` ($28$ transistor).<br>- Tế bào TG Full Adder `tg_adder_1b{sch}` ($22$ transistor theo khối ghép chuẩn `xor_tg`).<br>- Kết quả mô phỏng LTspice (.raw/.log) cho 8 tổ hợp, 4 đường trễ, thí nghiệm đảo vị trí $C_{in}$, và chuỗi RCA $N = 1 \dots 4$. |
 | **Kế thừa cho các bài sau** | - `full_adder_1b{ic}` (`mirror_adder_1b{ic}`) và số đo trễ $t_{pd(Cin \to Cout)}, t_{pd(Cin \to Sum)}$ dùng cho **Bài 9 (4-bit CLA)** và **Bài 10 (Capstone ALU 4-bit)**. |
 
@@ -133,7 +133,7 @@ Ta xây dựng `tg_adder_1b` từ các tế bào cơ bản:
 
 ### Ex6.2: Kiểm chứng 8 Trạng thái Bảng Chân trị (LTspice)
 
-1. Xuất Netlist cho `mirror_adder_1b`, thêm `.include "04 - Models_and_Libraries/C5_models.txt"`, nguồn `Vdd = 5.0V`, tải `CL_sum sum 0 50fF` và `CL_cout cout 0 50fF`.
+1. Xuất Netlist cho `mirror_adder_1b`, thêm `.include "C5_models.txt"`, nguồn `Vdd = 5.0V`, tải `CL_sum sum 0 50fF` và `CL_cout cout 0 50fF`.
 2. Cấp 3 nguồn xung vuông tạo đủ 8 tổ hợp $(A, B, C_{in})$ từ `000` đến `111`, mỗi trạng thái giữ $10\,\text{ns}$:
    ```spice
    Va   a   0 PULSE(0 5.0 0 0.1n 0.1n 40n 80n)
@@ -302,4 +302,4 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 1. N. H. E. Weste & D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th Ed., Addison-Wesley (Chương 11: Datapath Subsystems — Adders).
 2. J. M. Rabaey, A. Chandrakasan & B. Nikolic, *Digital Integrated Circuits: A Design Perspective*, 2nd Ed., Prentice Hall (Chương 11: Designing Arithmetic Building Blocks — Mirror Adder & TG Adder).
 3. R. Jacob Baker, *CMOS: Circuit Design, Layout, and Simulation*, 3rd Ed., Wiley-IEEE Press.
-4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `04 - Models_and_Libraries/C5_models.txt`.
+4. Thư viện mô hình SPICE chuẩn phòng thí nghiệm: `C5_models.txt` (sao chép vào thư mục làm việc từ gói bài Lab 0).
