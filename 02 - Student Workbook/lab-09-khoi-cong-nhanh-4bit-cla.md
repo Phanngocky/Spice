@@ -92,7 +92,7 @@ Bộ cộng CLA 4-bit tính trước đồng thời các bit số nhớ $C_1, C_
 
 ### Ex9.1: Thiết kế `pg_cell{sch}` và `sum_cell{sch}` (Electric VLSI)
 
-1. Tạo tế bào `xor_tg{sch}` ($8\text{T}$: 2 `inv_x1` đảo $A, B$ + 2 `tg_gate` với $W_n=4\lambda, W_p=8\lambda$) hoặc dùng khung `xor_tg` sẵn có.
+1. Tạo tế bào `xor_tg{sch}` ($8\text{T}$: 2 `inv_x1` đảo $A, B$ + 2 `tg_gate` chuẩn $W_n=4\lambda, W_p=12\lambda$ từ Bài 4, hoặc $4\lambda/8\lambda$ nếu tối ưu diện tích) hay dùng khung `xor_tg` sẵn có.
 2. Tạo tế bào `pg_cell{sch}`:
    - Nhánh $G$: 1 cổng `NAND2` ($W_p=12\lambda, W_n=8\lambda$) nối qua `inv_x1` tạo $G_i = A_i \cdot B_i$.
    - Nhánh $P$: 1 cổng `xor_tg` tạo $P_i = A_i \oplus B_i$.
@@ -221,7 +221,7 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 | **Số Transistor `clg_4b`** | **$76\text{T}$** (`68T` AOI + `8T` INV) | Đầy đủ 4 cổng AOI và 4 INV |
 | **Tổng Transistor `cla_adder_4b`** | $132\text{T}$ (`4T` XOR) / $148\text{T}$ (`6T`) / $164\text{T}$ (`8T`) | Tùy thuộc kiến trúc `xor_tg` |
 | **$\Sigma W$ của `clg_4b`** | $1152\lambda$ (cố định $8\lambda/24\lambda$) / $2288\lambda$ (cùng sức kéo) | RCA 4-bit: $2112\lambda$ |
-| **Tải lên cờ $P_1, P_2$** | $6$ nhánh AOI ($W_{gate} = 192\lambda \approx 86\,\text{fF}$) | Gấp $\sim 12\times$ `inv_x1` |
+| **Tải lên cờ $P_1, P_2$** | $6$ nhánh AOI ($W_{gate} = 192\lambda \approx 125\,\text{fF}$ với $T_{ox}=9.5\,\text{nm}$) | Gấp $\sim 12\times$ `inv_x1` |
 | **Ước lượng thô $t_{pd}(C_0 \to C_4)$** | Khoảng $100 - 135\,\text{ps}$ (giảm $\sim 45-55$% so với RCA) | Tùy bộ lái và tải $50\,\text{fF}$ |
 
 ---

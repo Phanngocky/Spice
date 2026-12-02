@@ -56,9 +56,9 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 
 ### 3.3. Mạch Khuếch Đại Cảm Nhận Chốt Điện Áp (VLSA)
 
-Khi cột Bitline có điện dung lớn ($C_{BL} \approx 1\,\text{pF}$), việc chờ ô nhớ xả Bitline tới ngưỡng lật Inverter đọc sẽ rất chậm và tốn năng lượng. **VLSA (`sense_amp_vlsa`)** dùng cặp Inverter ghép chéo (`Mp1/Mp2` $12\lambda$, `Mn1/Mn2` $8\lambda$) nối qua transistor chân `Mn_tail` ($12\lambda$, cổng `saen`) và hai cổng truyền đầu vào `Mn_pass1/Mn_pass2` ($4\lambda$).
-- Khi `saen = 0`: Hai nút `so, sob` được nạp/nhận chênh lệch nhỏ $\Delta V_{in} = \pm 150\,\text{mV}$ từ $BL, BLB$.
-- Khi kích `saen = 5V`: Phản hồi dương khuếch đại chênh lệch $\Delta V_{in}$ lên toàn dải Rail-to-Rail với thời gian chốt xấp xỉ:
+Khi cột Bitline có điện dung lớn ($C_{BL} \approx 1\,\text{pF}$), việc chờ ô nhớ xả Bitline tới ngưỡng lật Inverter đọc sẽ rất chậm và tốn năng lượng. **VLSA (`sense_amp_vlsa`)** dùng cặp Inverter ghép chéo (`Mp1/Mp2` $12\lambda$, `Mn1/Mn2` $8\lambda$) nối qua transistor chân `Mn_tail` ($12\lambda$, cổng `saen`) và hai khóa cách ly đầu vào `Mn_pass1/Mn_pass2` ($4\lambda$, điều khiển bởi `saen_b` — hoặc dùng cổng truyền CMOS `tg_gate` để truyền không suy giảm mức điện áp chung gần $V_{DD}$).
+- Khi `saen = 0` (`saen_b = 5V`): Hai khóa đầu vào dẫn, truyền chênh lệch nhỏ $\Delta V_{in} = \pm 150\,\text{mV}$ từ $BL, BLB$ vào hai nút `so, sob`.
+- Khi kích `saen = 5V` (`saen_b = 0`): Hai khóa cách ly ngắt để cô lập nút nội khỏi tụ Bitline lớn, đồng thời phản hồi dương khuếch đại chênh lệch $\Delta V_{in}$ lên toàn dải Rail-to-Rail với thời gian chốt xấp xỉ:
   $$t_{latch} \approx \frac{C_{node}}{g_m} \ln\left(\frac{\Delta V_{out}}{\Delta V_{in}}\right)$$
 
 ---
@@ -72,7 +72,7 @@ Cho bộ kích thước ô nhớ 6T SRAM trong công nghệ MOSIS C5N ($V_{DD}=5
 **Driver $W_D = 8\lambda$ ($2.4\,\mu\text{m}$), Access $W_{AX} = 4\lambda$ ($1.2\,\mu\text{m}$), Load $W_L = 2\lambda$ ($0.6\,\mu\text{m}$)**. *(Lưu ý: $W_L=2\lambda$ chỉ dùng để mô phỏng SPICE; nếu vẽ Layout phải dùng $W_L \ge 3\lambda$ và tăng $L$ tương ứng để không vi phạm bề rộng Active tối thiểu).*
 
 1. **Tính toán $CR$ và $V_Q$ khi đọc `'0'`:**
-   - Tính $CR$. Tính $V_Q$ bằng **công thức chính xác bậc hai** (thử cả trường hợp bỏ qua và có xét body effect với $\gamma=0.53, 2\phi_F=0.65$) và so với công thức xấp xỉ bậc nhất $\frac{V_{DD}-V_{tn}}{2\cdot CR}$.
+   - Tính $CR$. Tính $V_Q$ bằng **công thức chính xác bậc hai** (thử cả trường hợp bỏ qua và có xét body effect với tham số từ `C5_models.txt`: $\gamma_n = 0.40\,\text{V}^{1/2}, 2\phi_{Fn} = 0.70\,\text{V}$) và so với công thức xấp xỉ bậc nhất $\frac{V_{DD}-V_{tn}}{2\cdot CR}$.
    - Tính ngưỡng chuyển mạch $V_M$ của Inverter đối diện ($W_D=8\lambda, W_L=2\lambda$) ở chế độ Hold. So sánh $V_Q$ vừa tính với $V_M$ và với $V_{tn}=0.70\,\text{V}$ để kết luận về độ an toàn đọc.
 2. **Tính toán $PR$ và mức $Q$ khi ghi `'0'`:**
    - Tính $PR$ theo $W/L$ và tính tỉ số sức kéo thực tế Access/Load có xét $K'_n / K'_p$.
@@ -124,7 +124,7 @@ Chạy mô phỏng với bước tích phân chặt `.tran 0 50n 0 10p`, khởi 
 2. **Ca B — Đọc động kiểm tra $\Delta V_{BL}(t)$:**
    - Gắn hai tụ Bitline thực tế: `C_bl bl 0 1pF` và `C_blb blb 0 1pF`.
    - Khởi tạo trước khi đọc: `.ic V(bl)=5.0 V(blb)=5.0 V(q)=0 V(qb)=5.0` (hai cột thả nổi).
-   - Kích `wl` lên $5.0\,\text{V}$ trong $4\,\text{ns}$ (ví dụ từ $t=10\text{ns}$ đến $14\text{ns}$). Đo độ lệch vi sai $\Delta V_{BL} = V(blb) - V(bl)$ tại $t = 12\,\text{ns}$ và $14\,\text{ns}$.
+   - Kích `wl` lên $5.0\,\text{V}$ tại $t = 10\,\text{ns}$ trong $4\,\text{ns}$ (từ $10\,\text{ns}$ đến $14\,\text{ns}$). Vì với $C_{BL} = 1\,\text{pF}$ và dòng ô nhớ $\sim 1.4\text{–}1.5\,\text{mA}$, độ lệch $\Delta V_{BL} = 150\,\text{mV}$ đạt được rất nhanh (khoảng $0.1\,\text{ns}$ sau khi `wl` bật), hãy đo $\Delta V_{BL} = V(blb) - V(bl)$ tại $t = 10.1\,\text{ns}$ và $10.3\,\text{ns}$, đồng thời dùng `.meas` tìm thời điểm $t_{150\text{mV}}$ khi $\Delta V_{BL}$ đạt $150\,\text{mV}$ (đầu vào cho Ex8.4).
 3. **Ca C — Ghi dữ liệu ($t_{write\_1}$ và $t_{write\_0}$):**
    - Sau khi ô đang giữ `Q = 0, QB = 5V`, đặt `bl = 5V, blb = 0V` và kích `wl` lên $5\text{V}$ tại $t = 20\,\text{ns}$ để ghi `'1'`. Đo $t_{write\_1}$ từ `V(wl)=2.5V` sườn lên đến `V(q)=2.5V` sườn lên.
    - Tương tự, đặt `bl = 0V, blb = 5V` và kích `wl` tại $t = 35\,\text{ns}$ để ghi `'0'`. Đo $t_{write\_0}$ từ `V(wl)=2.5V` sườn lên đến `V(q)=2.5V` sườn xuống.
@@ -138,8 +138,8 @@ Chạy mô phỏng với bước tích phân chặt `.tran 0 50n 0 10p`, khởi 
 1. Trên Electric VLSI, tạo Cell `sense_amp_vlsa{sch}` theo cấu trúc chuẩn:
    - Cặp Inverter ghép chéo: `Mp1, Mp2` ($W=12\lambda, L=2\lambda$), `Mn1, Mn2` ($W=8\lambda, L=2\lambda$) chung nút nguồn `n_tail`.
    - Transistor chân kích hoạt: `Mn_tail` ($W=12\lambda, L=2\lambda$, Gate nối `saen`, Source nối `gnd`).
-   - 2 transistor truyền đầu vào: `Mn_pass1` (nối `so` với nguồn/cổng `bl`), `Mn_pass2` (nối `sob` với `blb`), kích thước $W=4\lambda, L=2\lambda$.
-   - Tạo Export: `bl, blb, saen` (Input), `so, sob` (Output), `vdd, gnd`. Kiểm tra `F5` đạt 0 lỗi.
+   - 2 khóa cách ly đầu vào: `Mn_pass1` (nối `so` với `bl`), `Mn_pass2` (nối `sob` với `blb`), kích thước $W=4\lambda, L=2\lambda$, Gate nối `saen_b` (ngược pha `saen`; hoặc dùng cổng truyền CMOS `tg_gate` từ Bài 4 nếu cần truyền trực tiếp mức $5\,\text{V}$ không bị suy giảm $V_{thn}$).
+   - Tạo Export: `bl, blb, saen, saen_b` (Input), `so, sob` (Output), `vdd, gnd`. Kiểm tra `F5` đạt 0 lỗi.
 2. Xuất Netlist sang LTspice, gắn tải `C_so so 0 20fF`, `C_sob sob 0 20fF`, chạy `.tran 0 5n 0 10p`:
    - **Chiều 1 ($\Delta V_{in} = +150\,\text{mV}$):** Đặt `bl = 5.00V, blb = 4.85V`, `.ic V(so)=5.00 V(sob)=4.85`, kích `Vsaen` lên $5\text{V}$ tại $t = 2.0\,\text{ns}$. Đo $t_{latch,1}$ từ `V(saen)=2.5V` đến `V(sob)=0.5V` (hoặc `2.5V`).
    - **Chiều 2 ($\Delta V_{in} = -150\,\text{mV}$):** Đảo lại `bl = 4.85V, blb = 5.00V`, `.ic V(so)=4.85 V(sob)=5.00`, đo $t_{latch,2}$ cho `V(so)`.
@@ -199,7 +199,7 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 | Thông số đo kiểm | Giá trị đo LTspice | Điều kiện đo |
 | :--- | :---: | :--- |
 | Điện áp dâng đọc tĩnh $V_{Q,bump}$ | ................ V | `bl = blb = 5V` cố định |
-| Độ lệch vi sai động $\Delta V_{BL}$ | ................ mV (tại `12n`) / ................ mV (tại `14n`) | `C_bl = C_blb = 1pF` thả nổi |
+| Độ lệch vi sai động $\Delta V_{BL}$ | ................ mV (tại `10.1n`) / ................ mV (tại `10.3n`) | `C_bl = C_blb = 1pF` thả nổi, ghi thêm $t_{150\text{mV}}$ |
 | Thời gian ghi `'1'` ($t_{write\_1}$) | ................ ps | Từ `wl=2.5V` đến `q=2.5V` |
 | Thời gian ghi `'0'` ($t_{write\_0}$) | ................ ps | Từ `wl=2.5V` đến `q=2.5V` |
 

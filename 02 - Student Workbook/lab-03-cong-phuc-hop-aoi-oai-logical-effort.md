@@ -297,9 +297,9 @@ Một đường truyền tín hiệu có tổng nỗ lực đường truyền $F
 6. **Mô phỏng kiểm chứng chức năng logic trên LTspice (`aoi21_func.sp`):**
    - Thiết lập 3 nguồn xung vuông `PULSE` với chu kỳ: $T_A = 40\,\text{ns}, T_B = 20\,\text{ns}, T_C = 10\,\text{ns}$ để quét đủ 8 tổ hợp từ `000` đến `111` trong khoảng thời gian $80\,\text{ns}$:
      ```spice
-     Va A 0 PULSE(0 5.0 0 100p 100p 19.9n 40n)
-     Vb B 0 PULSE(0 5.0 0 100p 100p 9.9n 20n)
-     Vc C 0 PULSE(0 5.0 0 100p 100p 4.9n 10n)
+     Va A 0 PULSE(0 5.0 20n 100p 100p 19.9n 40n)
+     Vb B 0 PULSE(0 5.0 10n 100p 100p 9.9n 20n)
+     Vc C 0 PULSE(0 5.0 5n 100p 100p 4.9n 10n)
      .tran 0 80n 0 1p
      ```
    - Dùng lệnh `.MEAS` đọc điện áp $V(out)$ tại thời điểm ổn định cuối mỗi chu kỳ (ví dụ $t = 2.5\,\text{ns}, 7.5\,\text{ns}, \dots$) để xác nhận bảng chân trị.
@@ -415,9 +415,9 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 
 #### c. Kết quả Thực nghiệm Tối ưu Chuỗi đệm Lái tải Nặng $C_L = 1\,\text{pF}$:
 
-| Thông số kỹ thuật | Kịch bản A (Lái trực tiếp 1X) | Kịch bản B (Chuỗi đệm 3 tầng) | Tỉ số cải thiện ($\frac{\text{A}}{\text{B}}$) | Mức giảm trễ ($$%) |
+| Thông số kỹ thuật | Kịch bản A (Lái trực tiếp 1X) | Kịch bản B (Chuỗi đệm 3 tầng) | Tỉ số cải thiện ($\frac{\text{A}}{\text{B}}$) | Mức giảm trễ (%) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Thời gian trễ $t_{pd}$** | `..............` ns | `..............` ns | Nhanh hơn `......` lần | Giảm `......` $$% |
+| **Thời gian trễ $t_{pd}$** | `..............` ns | `..............` ns | Nhanh hơn `......` lần | Giảm `......` % |
 | **Sườn tăng $t_{rise}$ (10%–90%)** | `..............` ns | `..............` ns | Nhanh hơn `......` lần | — |
 | **Sườn giảm $t_{fall}$ (90%–10%)** | `..............` ns | `..............` ns | Nhanh hơn `......` lần | — |
 

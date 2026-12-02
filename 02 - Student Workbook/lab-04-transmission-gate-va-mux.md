@@ -43,7 +43,7 @@ Khi sử dụng một transistor đơn lẻ làm khóa chuyển mạch (Pass Tra
      $$V_{thn}(V_{SB}) = V_{th0,n} + \gamma_n \left( \sqrt{2\phi_{Fn} + V_{SB}} - \sqrt{2\phi_{Fn}} \right)$$
    - NMOS ngắt khi $V_{GS} = V_{DD} - V_{out} = V_{thn}(V_{out})$, dẫn đến phương trình điểm cố định (fixed-point):
      $$V_{out,max} = V_{DD} - V_{thn}(V_{out,max})$$
-   - **Hệ quả:** Với tiến trình có $V_{DD} = 3.3\,\text{V}$, nếu $V_{th0} = 0.6\,\text{V}$ và $\gamma = 0.4\,\text{V}^{1/2}$, $V_{thn}$ tăng lên đáng kể làm $V_{out,max}$ sụt mất hơn $1.0\,\text{V}$. Khi mức Weak '1' này đưa vào cổng Inverter tiếp theo, PMOS của tầng sau không thể ngắt hoàn toàn, gây dòng rò tĩnh và suy giảm lề nhiễu.
+   - **Hệ quả:** Với tiến trình có $V_{DD} = 3.3\,\text{V}$, nếu $V_{th0} = 0.6\,\text{V}$ và $\gamma = 0.4\,\text{V}^{1/2}$, $V_{thn}$ tăng lên đáng kể làm $V_{out,max}$ sụt mất gần $1.0\,\text{V}$ (khoảng $0.96\,\text{V}$). Khi mức Weak '1' này đưa vào cổng Inverter tiếp theo, PMOS của tầng sau không thể ngắt hoàn toàn, gây dòng rò tĩnh và suy giảm lề nhiễu.
 
 2. **PMOS truyền mức '0' (Weak '0'):**
    - Cổng đặt ở $V_G = 0\,\text{V}$, cực má nối đất ($0\,\text{V}$), cực nguồn là $V_{out}$ xả từ $V_{DD}$ xuống.
@@ -75,7 +75,7 @@ trong đó $\beta_n = K'_n (W/L)_n$ và $\beta_p = K'_p (W/L)_p$.
 1. **MUX 2:1 dùng Cổng truyền (`mux2_tg`):**
    - Gồm 2 cổng truyền ($TG_0, TG_1$) và 1 cổng Inverter tạo tín hiệu bù $\overline{S}$ (**Tổng: 6 Transistor**, ít hơn đáng kể so với 10–12 transistor của MUX2 cổng tĩnh AOI22+INV).
    - **Tín hiệu không khôi phục (Non-restoring):** Khác với MUX cổng tĩnh, TG MUX là mạch thụ động không có tầng khuếch đại phục hồi mức; tốc độ phụ thuộc trực tiếp vào trở kháng nguồn lái tại $D_0, D_1$ và tụ tải tại $Y$. Do đó, mọi so sánh trễ PPA giữa TG MUX và Static MUX chỉ công bằng khi dùng **cùng bộ lái đầu vào** (ví dụ `inv_x1`) và **cùng tải đầu ra**.
-   - **Hiện tượng chồng dẫn (Conduction Overlap / Contention):** Tín hiệu $\overline{S}$ đi qua Inverter nên bị trễ hơn $S$ một khoảng $t_{pd,inv}$. Khi $S$ chuyển từ $0 \to 1$, NMOS của $TG_1$ (nhận $S$) mở ngay lập tức trong khi NMOS của $TG_0$ (nhận $\overline{S}$) chưa kịp tắt hẳn trong khoảng $\Delta t \approx t_{pd,inv}$. Nếu $D_0 \neq D_1$ tại thời điểm chuyển mạch, hai nguồn dữ liệu sẽ tạm thời nối tắt vào nhau qua nút $Y$, tạo ra xung nhiễu (glitch) trên $Y$ và đỉnh dòng rò từ nguồn $V_{DD}$.
+   - **Hiện tượng chồng dẫn (Conduction Overlap / Contention):** Tín hiệu $\overline{S}$ đi qua Inverter nên bị trễ hơn $S$ một khoảng $t_{pd,inv}$. Khi $S$ chuyển từ $0 \to 1$, NMOS của $TG_1$ (nhận $S$) mở ngay lập tức trong khi NMOS của $TG_0$ (nhận $\overline{S}$) chưa kịp tắt hẳn trong khoảng $\Delta t \approx t_{pd,inv}$. Nếu $D_0 \neq D_1$ tại thời điểm chuyển mạch, hai nguồn dữ liệu sẽ tạm thời nối tắt vào nhau qua nút $Y$, tạo ra xung nhiễu (glitch) trên $Y$ và đỉnh dòng ngắn mạch (crowbar current) chạy giữa hai nguồn $D_0$ và $D_1$ qua hai TG.
 
 2. **MUX 4:1 phân cấp (`mux4_tg`):**
    - Ghép dạng cây gồm 3 tế bào `mux2_tg` (`X_MUX_A`, `X_MUX_B` ở tầng 1 nhận $S_0$; `X_MUX_C` ở tầng 2 nhận $S_1$), tổng cộng **18 Transistor**.
@@ -333,10 +333,10 @@ Chữ ký Giảng viên / Điểm nghiệm thu tại bàn: .....................
 
 | Thông số kiểm chứng | Dải giá trị kỳ vọng (MOSIS C5N) | Điều kiện kiểm tra |
 | :--- | :---: | :--- |
-| **NMOS Weak '1' ($V_{out,max}$)** | $\approx 3.7 - 3.9\,\text{V}$ (lý thuyết $3.79\,\text{V}$) | $V_{DD} = 5\text{V}, \gamma_n = 0.40\,\text{V}^{1/2}$, đo tại cuối bán chu kỳ |
-| **PMOS Weak '0' ($V_{out,min}$)** | $\approx 1.3 - 1.5\,\text{V}$ (lý thuyết $1.42\,\text{V}$) | $V_{DD} = 5\text{V}, \gamma_p = 0.50\,\text{V}^{1/2}$, đo `FROM=35n TO=55n` |
+| **NMOS Weak '1' ($V_{out,max}$)** | Sụt đáng kể dưới $V_{DD}$ do $V_{thn}(V_{SB})$ (đối chiếu với giá trị tự giải Pre-lab) | $V_{DD} = 5\text{V}, \gamma_n = 0.40\,\text{V}^{1/2}$, đo tại cuối bán chu kỳ |
+| **PMOS Weak '0' ($V_{out,min}$)** | Dâng đáng kể trên $0\,\text{V}$ do $\lvert V_{tp}(V_{BS}) \rvert$ (đối chiếu với giá trị tự giải Pre-lab) | $V_{DD} = 5\text{V}, \gamma_p = 0.50\,\text{V}^{1/2}$, đo `FROM=35n TO=55n` |
 | **CMOS TG Swing ($V_{min} / V_{max}$)** | $0.00\,\text{V}$ / $5.00\,\text{V}$ | Tải điện dung thuần $C_L = 50\,\text{fF}$ |
-| **Điện trở $R_{TG}$ giữa dải ($2.5\text{V}$)** | $\approx 1.19\,\text{k}\Omega$ (không body) $\to \sim 1.6 - 1.8\,\text{k}\Omega$ (thực tế) | Quét DC $V_{in} = 0 \to 5\text{V}$ |
+| **Điện trở $R_{TG}$ giữa dải ($2.5\text{V}$)** | Cao hơn mức lý thuyết không xét body effect (đạt đỉnh quanh $1.5 - 1.7\,\text{k}\Omega$) | Quét DC $V_{in} = 0 \to 5\text{V}$ |
 | **Số lượng Transistor** | `mux2_tg`: $6\text{T}$; `mux4_tg`: $18\text{T}$ | Sơ đồ chuẩn không thừa linh kiện |
 | **Trạng thái Layout `mux2_tg`** | 0 errors DRC, `topologically equivalent (MATCH)` | Electric VLSI, 3 cột Poly, $W \approx 28 - 32\lambda$ |
 

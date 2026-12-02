@@ -36,7 +36,7 @@ Sau khi hoàn thành bài thực hành này, sinh viên có khả năng:
 ### 3.1. Phân biệt hai ký hiệu $\lambda$ và Mô hình dòng điện MOSFET
 Trong tài liệu vi mạch, ký hiệu $\lambda$ được sử dụng cho hai đại lượng vật lý hoàn toàn độc lập:
 - **$\lambda_{CLM}$ (Channel Length Modulation, đơn vị $\text{V}^{-1}$):** Hệ số điều chế chiều dài kênh dẫn trong phương trình dòng điện SPICE.
-- **$\lambda_{DR}$ (Design Rule Grid, đơn vị $\mu\text{m}$):** Đơn vị chiều dài cơ sở của lưới layout theo luật Mead-Conway SCMOS ($\\lambda_{DR} = 0,30\,\mu\text{m}$ trong tiến trình MOSIS C5N $0,5\,\mu\text{m}$).
+- **$\lambda_{DR}$ (Design Rule Grid, đơn vị $\mu\text{m}$):** Đơn vị chiều dài cơ sở của lưới layout theo luật Mead-Conway SCMOS ($\lambda_{DR} = 0,30\,\mu\text{m}$ trong tiến trình MOSIS C5N $0,5\,\mu\text{m}$).
 
 Trong tiến trình CMOS n-well trên đế p, dòng điện $I_{DS}$ của transistor NMOS được mô hình hóa theo ba vùng hoạt động:
 

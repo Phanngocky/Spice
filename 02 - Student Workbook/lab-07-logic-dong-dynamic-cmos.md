@@ -117,7 +117,7 @@ Cổng Domino OR4 chỉ cần $9$ transistor ($1$ $M_{pre}$, $1$ $M_{eval}$, $4$
    Mn_inv y_nokp x_nokp 0   0   N W=2.4u L=0.6u
    ```
 2. **Thiết lập xung kích thích:**
-   - `Vclk`: `PULSE(0 5.0 0 0.1n 0.1n 10n 20n)` (Precharge `0-10n`, Evaluate `10n-20n`).
+   - `Vclk`: `PULSE(0 5.0 10n 0.1n 0.1n 10n 20n)` (Precharge `0-10n` khi `clk = 0V`, Evaluate `10n-20n` khi `clk = 5V`).
    - Trong Precharge ($0-10\text{ns}$): đặt `in_bot = 5V`, `in_top = 0V` để xả `n_int` về $0\text{V}$ (chú ý trong Precharge foot tắt, nên để xả `n_int` hoàn toàn từ đầu hãy đặt `.ic V(n_int)=0` hoặc cho `in_bot=5V` ở chu kỳ trước).
    - Tại $t = 11\,\text{ns}$ (trong pha Evaluate): chuyển `in_bot` xuống `0V` và bật `in_top` lên `5V` để kích hoạt chia sẻ điện tích giữa $C_X$ và $C_{int}$.
 3. Chạy `.tran 0 25n 0 10p`.

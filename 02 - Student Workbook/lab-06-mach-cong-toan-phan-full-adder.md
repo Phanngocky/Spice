@@ -136,9 +136,9 @@ Ta xây dựng `tg_adder_1b` từ các tế bào cơ bản:
 1. Xuất Netlist cho `mirror_adder_1b`, thêm `.include "C5_models.txt"`, nguồn `Vdd = 5.0V`, tải `CL_sum sum 0 50fF` và `CL_cout cout 0 50fF`.
 2. Cấp 3 nguồn xung vuông tạo đủ 8 tổ hợp $(A, B, C_{in})$ từ `000` đến `111`, mỗi trạng thái giữ $10\,\text{ns}$:
    ```spice
-   Va   a   0 PULSE(0 5.0 0 0.1n 0.1n 40n 80n)
-   Vb   b   0 PULSE(0 5.0 0 0.1n 0.1n 20n 40n)
-   Vcin cin 0 PULSE(0 5.0 0 0.1n 0.1n 10n 20n)
+   Va   a   0 PULSE(0 5.0 40n 0.1n 0.1n 40n 80n)
+   Vb   b   0 PULSE(0 5.0 20n 0.1n 0.1n 20n 40n)
+   Vcin cin 0 PULSE(0 5.0 10n 0.1n 0.1n 10n 20n)
    .tran 0 80n 0 1p
    ```
 3. **Lấy mẫu cuối mỗi trạng thái bằng `.meas`:** Vì tại một số bước chuyển (như `011 -> 100`), cả 3 ngõ vào đổi cùng lúc gây ra xung nhiễu thoáng qua (glitch) trên `sum`/`cout`, hãy dùng lệnh lấy mẫu ở cuối mỗi khoảng $10\,\text{ns}$ (ví dụ tại `5n, 15n, ..., 75n`):

@@ -259,7 +259,7 @@ Quá trình thực hành Lab 0 được tổ chức trực tiếp tại phòng m
 - *Câu hỏi 1:* Tại sao điện áp trên tụ điện $v_C(t)$ không thể thay đổi tức thời khi có xung điện áp nhảy bậc ở ngõ vào?
 - *Câu hỏi 2:* Dùng con trỏ chuột (Cursor) đo điện áp $V(out)$ tại thời điểm $t = \tau = 100\,\mu\text{s}$. Giá trị này đạt bao nhiêu phần trăm so với $5,0\,\text{V}$ và có khớp với lý thuyết 63,2% không?
 - *Câu hỏi 3:* Nếu tăng giá trị điện dung lên gấp đôi ($C = 10\,\text{nF}$), thời gian trễ $t_{pd}$ và sườn tăng $t_r$ thay đổi như thế nào?
-- *Câu hỏi 4:* Tính điện áp trên tụ $v_C$ tại thời điểm $t = T_{on} = 500\,\mu\text{s}$ trước, từ đó suy ra dòng điện đỉnh xả lý thuyết $I_{peak,dis}$. So sánh độ lớn của $|I_{peak,dis}|$ với đỉnh dòng nạp $I_{peak,chg}$ và giải thích vì sao có sự chênh lệch nhỏ ($\,\sim 0,67$%) giữa hai giá trị này.
+- *Câu hỏi 4:* Tính điện áp trên tụ $v_C$ tại thời điểm $t = T_{on} = 500\,\mu\text{s}$ trước, từ đó suy ra dòng điện đỉnh xả lý thuyết $I_{peak,dis}$. So sánh độ lớn của $|I_{peak,dis}|$ với đỉnh dòng nạp $I_{peak,chg}$ và giải thích nguyên nhân vật lý gây ra sự chênh lệch giữa hai giá trị này.
 
 **4. Sản phẩm nghiệm thu Ex0.2:**
 - Sơ đồ mạch `ex02_rc_tran.asc`.

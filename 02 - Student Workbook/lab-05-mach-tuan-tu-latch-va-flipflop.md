@@ -147,15 +147,15 @@ Mạch chốt D tĩnh gồm 2 cổng truyền ($TG_1, TG_2$) và 3 Inverter ($I_
    ```spice
    Vclk   clk   0 PULSE(0 5.0 20n 0.1n 0.1n 20n 40n)
    Vclk_n clk_n 0 PULSE(5.0 0 20n 0.1n 0.1n 20n 40n)
-   Vd     d     0 PULSE(0 5.0 10n 0.1n 0.1n 40n 80n)
+   Vd     d     0 PULSE(0 5.0 30n 0.1n 0.1n 40n 80n)
    .tran 0 160n 0 1p
    ```
-3. Dùng lệnh `.meas` đo trễ $t_{pd(D \to Q)}$ trong pha trong suốt (`clk = 5V`, ví dụ từ $t = 60\,\text{ns}$ đến $80\,\text{ns}$):
+3. Dùng lệnh `.meas` đo trễ $t_{pd(D \to Q)}$ trong pha trong suốt (`clk = 5V`): sườn lên của `d` tại $t = 30\,\text{ns}$ nằm trong cửa sổ `[20n..40n]`, và sườn xuống của `d` tại $t \approx 70\,\text{ns}$ nằm trong cửa sổ `[60n..80n]`:
    ```spice
    .meas tran tpd_lh TRIG v(d) VAL=2.5 RISE=1 TARG v(q) VAL=2.5 RISE=1
    .meas tran tpd_hl TRIG v(d) VAL=2.5 FALL=1 TARG v(q) VAL=2.5 FALL=1
    ```
-   *(Lưu ý: kiểm tra dạng sóng xem sườn đầu tiên của `d` ở $t=10\text{ns}$ rơi vào pha chốt `clk=0`, nên `q` chỉ cập nhật khi `clk` lên $5\text{V}$ tại $t=20\text{ns}$. Hãy chọn sườn `d` chuyển mức nằm hẳn bên trong cửa sổ `clk=5V` bằng `TD=` để đo đúng $t_{pd(D\to Q)}$!).*
+   *(Lưu ý: Nếu muốn kiểm tra thêm hiện tượng "đóng băng" khi `d` đổi mức ngay trong pha chốt `clk = 0V`, hãy dịch một nguồn xung `Vd` phụ hoặc kiểm tra trong khoảng `clk = 0V` khi `d` thay đổi).*
 4. Quan sát $V(q)$: xác nhận trong pha chốt (`clk = 0V`), $V(q)$ giữ nguyên mức logic trong sai số vài chục mV dù $V(d)$ thay đổi; ghi nhận $V_{Q,high}$ và $V_{Q,low}$.
 
 - **Sản phẩm Ex5.2:** Đồ thị dạng sóng 2 pha hoạt động của `dlatch_x1` và số đo $t_{pd(D \to Q)}$, $V_{Q,high}, V_{Q,low}$.
@@ -202,12 +202,12 @@ Xuất Netlist `dff_ms_x1`, gắn tải `CL q 0 50fF` và chạy với bước t
    - Thực hiện tương tự cho cả hai trường hợp: **$D$ chuyển $0 \to 1$ ($t_{setup,LH}$)** và **$D$ chuyển $1 \to 0$ ($t_{setup,HL}$)**.
 
 3. **Quét xác định $t_{hold}$ (ngưỡng nhị phân):**
-   - Cho $D$ ổn định trước sườn lên `CLK` ($t_C = 20\,\text{ns}$), sau đó thay đổi $D$ tại thời điểm $t_C + \Delta t_{hold}$ với $\Delta t_{hold}$ quét từ $-50\,\text{ps}$ đến $+100\,\text{ps}$ (bước $5\,\text{ps}$):
+   - Cho $D$ ổn định ở giá trị ban đầu (ít nhất vài $\text{ns}$) trước sườn lên `CLK` ($t_C = 20\,\text{ns}$), sau đó thay đổi $D$ sang giá trị mới tại thời điểm $t_C + \Delta t_{hold}$ với $\Delta t_{hold} \ge 0$ quét từ $0\,\text{ps}$ đến $+100\,\text{ps}$ (bước $5\,\text{ps}$):
      ```spice
-     .step param dt_h -50p 100p 5p
+     .step param dt_h 0 100p 5p
      .meas tran q_final FIND v(q) AT=25n
      ```
-   - Quan sát giá trị `q_final` sau khi ngõ ra đã ổn định (tại $t = 25\,\text{ns}$): ngưỡng $\Delta t_{hold}$ nhỏ nhất mà `q_final` giữ đúng giá trị cũ (không bị dữ liệu mới ghi đè) chính là $t_{hold}$ (ghi rõ dấu dương hay âm).
+   - *(Lưu ý: Không quét $\Delta t_{hold}$ âm vì khi $D$ đổi trước sườn `CLK` sẽ lẫn với ranh giới $t_{setup}$).* Quan sát giá trị `q_final` sau khi ngõ ra đã ổn định (tại $t = 25\,\text{ns}$): ngưỡng $\Delta t_{hold}$ nhỏ nhất mà `q_final` giữ đúng giá trị cũ (không bị dữ liệu mới ghi đè) chính là $t_{hold}$.
 
 4. **Quan sát Metastability:**
    - Chọn một giá trị $\Delta t$ sát ngay biên giới thất bại (ví dụ tại ranh giới chuyển từ giữ được sang mất dữ liệu khi quét $t_{setup}$ hoặc $t_{hold}$), phóng to đồ thị nút nội $V(Q_M)$ và ngõ ra $V(q)$ để ghi nhận hiện tượng điện áp trôi lơ lửng quanh $V_{DD}/2$ một khoảng thời gian dài trước khi rơi về 0 hoặc 5 V.
