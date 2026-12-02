@@ -33,7 +33,8 @@ for f in all_files:
     for im in imgs:
         if im.startswith('http'):
             continue
-        resolved = os.path.normpath(os.path.join(os.path.dirname(f), im))
+        import urllib.parse
+        resolved = os.path.normpath(os.path.join(os.path.dirname(f), urllib.parse.unquote(im)))
         if not os.path.exists(resolved):
             missing_imgs.append(im)
 
