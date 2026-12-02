@@ -36,8 +36,7 @@ Cho Inverter chuẩn `INV_X1`:
 
 #### 1. Định cỡ Cổng NAND2 ($Y = \overline{A \cdot B}$):
 - **Mạng kéo xuống (PDN):** 2 NMOS mắc nối tiếp. Khi cả hai cùng dẫn:
-  $$R_{eq,N} = R_{on,NA} + R_{on,NB} = 2 \times \left(\frac{R_{\text{sq},n}}{W_n / L}
-\right) = \frac{R_{\text{sq},n}}{W_{n,inv} / L}$$
+  $$R_{eq,N} = R_{on,NA} + R_{on,NB} = 2 \times \left(\frac{R_{\text{sq},n}}{W_n / L}\right) = \frac{R_{\text{sq},n}}{W_{n,inv} / L}$$
   $$\implies W_n = 2 \times W_{n,inv} = 2 \times 4\lambda_{DR} = \mathbf{8\lambda_{DR} = 2,40\,\mu\text{m}}$$
   *(Mỗi NMOS có điện trở $R_{on,N1} = R_{on,N2} \approx 484,5\,\Omega \implies R_{eq,N} \approx 969,0\,\Omega = R_{on,n0}$)*.
 - **Mạng kéo lên (PUN):** 2 PMOS mắc song song. Tình huống bất lợi nhất là chỉ có **1 PMOS dẫn**:
@@ -49,8 +48,7 @@ Cho Inverter chuẩn `INV_X1`:
   $$W_n = W_{n,inv} = \mathbf{4\lambda_{DR} = 1,20\,\mu\text{m}} \implies R_{eq,N,worst} = R_{on,n0} \approx 969,0\,\Omega$$
   *(Khi cả 2 NMOS cùng dẫn: $R_{eq,N,best} = R_{on,n0}/2 \approx 484,5\,\Omega$, trễ sườn xuống nhanh gấp đôi)*.
 - **Mạng kéo lên (PUN):** 2 PMOS mắc nối tiếp. Bắt buộc cả 2 PMOS phải cùng dẫn:
-  $$R_{eq,P} = R_{on,PA} + R_{on,PB} = 2 \times \left(\frac{R_{\text{sq},p}}{W_p / L}
-\right) = R_{on,p0}$$
+  $$R_{eq,P} = R_{on,PA} + R_{on,PB} = 2 \times \left(\frac{R_{\text{sq},p}}{W_p / L}\right) = R_{on,p0}$$
   $$\implies W_p = 2 \times W_{p,inv} = 2 \times 12\lambda_{DR} = \mathbf{24\lambda_{DR} = 7,20\,\mu\text{m}}$$
   *(Mỗi PMOS có điện trở $R_{on,P1} = R_{on,P2} \approx 496,0\,\Omega \implies R_{eq,P} \approx 992,1\,\Omega = R_{on,p0}$)*.
 
