@@ -63,7 +63,7 @@
   - Trễ 50%: $t_{50} = \tau \ln 2 \approx 0{,}693\tau$.
   - Thời gian sườn tăng (10%–90%): $t_{10\text{–}90} = \tau \ln 9 \approx 2{,}197\tau$.
   - Xả đối xứng: $v_C(t') = v_C(T_{on}) \cdot e^{-t'/\tau}$.
-  - Khi xung chỉ rộng $T_{on}$ hữu hạn, tụ **chưa nạp đầy**: $v_C(T_{on}) = V(1 - e^{-T_{on}/\tau})$. Với $T_{on} = 5\tau$, còn thiếu $e^{-5} \approx 0{,}67\%$; hệ quả: đỉnh dòng xả nhỏ hơn đỉnh dòng nạp khoảng $0{,}67\%$ *(đây là đáp án cho `Ex0.2` Câu hỏi 4 — sinh viên phải tự tính $v_C(T_{on})$ trước rồi mới suy dòng xả)*.
+  - Khi xung chỉ rộng $T_{on}$ hữu hạn, tụ **chưa nạp đầy**: $v_C(T_{on}) = V(1 - e^{-T_{on}/\tau})$. Với $T_{on} = 5\tau$, còn thiếu $e^{-5} \approx 0{,}67$%; hệ quả: đỉnh dòng xả nhỏ hơn đỉnh dòng nạp khoảng $0{,}67$% *(đây là đáp án cho `Ex0.2` Câu hỏi 4 — sinh viên phải tự tính $v_C(T_{on})$ trước rồi mới suy dòng xả)*.
 
 - **Đáp ứng tần số (`Ex0.3`, RC thông thấp):**
   $$H(j\omega) = \frac{1}{1 + j\omega\tau}, \qquad |H(j\omega)| = \frac{1}{\sqrt{1 + (\omega\tau)^2}}, \qquad f_c = \frac{1}{2\pi\tau}$$
@@ -110,7 +110,7 @@
 1. *Tại sao $t_{pd} = 0{,}69 RC$ chứ không phải $RC$?* — Vì ngưỡng 50%: $e^{-t/\tau} = 0{,}5 \implies t = \tau\ln 2 \approx 0{,}693\tau$.
 2. *Nếu nhân đôi $C$, $t_{pd}$ và $f_c$ thay đổi thế nào?* — $t_{pd}$ nhân đôi; $f_c$ giảm một nửa.
 3. *Xóa cọc đất `0` thì chuyện gì xảy ra?* — Không có điểm tham chiếu/đường DC: ma trận suy biến hoặc cảnh báo nút lơ lửng.
-4. *Với $T_{on} = 3\tau$, tụ nạp được bao nhiêu và dòng xả đỉnh ra sao?* — $v_C = V(1 - e^{-3}) \approx 95\%$ của $V$; dòng xả đỉnh $\approx 0{,}95\,V/R$.
+4. *Với $T_{on} = 3\tau$, tụ nạp được bao nhiêu và dòng xả đỉnh ra sao?* — $v_C = V(1 - e^{-3}) \approx 95$% của $V$; dòng xả đỉnh $\approx 0{,}95\,V/R$.
 5. *Vì sao phải đặt `dTmax` nhỏ hơn $\tau$ nhiều lần?* — Để sai số tích phân nhỏ hơn sai số cần đo; nếu quá lớn thì trễ và đỉnh dòng sai lệch.
 
 **Tiêu chí đạt:** chạy được cả 5 bài (`Ex0.1`–`Ex0.5`); `.meas` hoạt động; có bảng *"lý thuyết – SPICE – sai lệch"* kèm nhận xét nguyên nhân sai lệch.
@@ -182,7 +182,7 @@
 - **Trích xuất $V_t$:** Hai phương pháp cho kết quả hơi khác nhau: (i) ngoại suy tuyến tính $I_D$–$V_{GS}$ ở $V_{DS} = 0{,}1\,\text{V}$; (ii) ngoại suy $\sqrt{I_D}$ ở bão hòa. Do bão hòa vận tốc, (ii) lệch khỏi `VTO` (`0,70 V` / `-0,80 V`).
 - **Trích xuất $\lambda_{CLM}$:** Với $I = I_0 (1 + \lambda_{CLM} V_{DS})$:
   $$\lambda_{CLM} = \frac{I_2 - I_1}{I_1 V_2 - I_2 V_1}$$
-  **Điều kiện bắt buộc:** Hai điểm $(V_1, I_1)$ và $(V_2, I_2)$ phải **cùng nằm trong vùng bão hòa** ($V_{DS} \ge V_{GS} - V_t$). Ở $V_{GS} = 5\,\text{V}$, ta có $V_{ov} = 4{,}3\,\text{V}$ nên $V_{DS} = 3\,\text{V}$ vẫn đang ở vùng Triode! Vì vậy phải chọn $V_{GS} = 3\,\text{V}$ ($V_{ov} = 2{,}3\,\text{V}$) với $V_{DS} = 3\,\text{V}$ và $5\,\text{V}$. Công thức gần đúng $\lambda \approx \Delta I / (I_1 \Delta V)$ sẽ bị thiên thấp: $\lambda' = \lambda / (1 + \lambda V_1)$ (`[suy dẫn]`: với $\lambda = 0{,}05, V_1 = 3\,\text{V}$ thì sai thấp $13\%$).
+  **Điều kiện bắt buộc:** Hai điểm $(V_1, I_1)$ và $(V_2, I_2)$ phải **cùng nằm trong vùng bão hòa** ($V_{DS} \ge V_{GS} - V_t$). Ở $V_{GS} = 5\,\text{V}$, ta có $V_{ov} = 4{,}3\,\text{V}$ nên $V_{DS} = 3\,\text{V}$ vẫn đang ở vùng Triode! Vì vậy phải chọn $V_{GS} = 3\,\text{V}$ ($V_{ov} = 2{,}3\,\text{V}$) với $V_{DS} = 3\,\text{V}$ và $5\,\text{V}$. Công thức gần đúng $\lambda \approx \Delta I / (I_1 \Delta V)$ sẽ bị thiên thấp: $\lambda' = \lambda / (1 + \lambda V_1)$ (`[suy dẫn]`: với $\lambda = 0{,}05, V_1 = 3\,\text{V}$ thì sai thấp $13$%).
 
 ![Đặc tuyến I-V NMOS và vùng đo đúng cho lambda_CLM](images/lt01_mosfet_iv_clm.png)
 
