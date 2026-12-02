@@ -89,7 +89,7 @@ Theo định lý De Morgan:
 
 #### a. Cổng NAND2 ($Y = \overline{A \cdot B}$)
 - **Mạng PDN (2 NMOS nối tiếp):** Khi cả $A=1$ và $B=1$, dòng xả đi qua 2 NMOS nối tiếp. Để tổng điện trở tương đương bằng $R_{on,n0}$ của Inverter chuẩn ($969\,\Omega$):
-  $$R_{eq,N} = R_{on,NA} + R_{on,NB} = 2 \times \left(\frac{R_{\Box,n}}{W_n / L}\right) = \frac{R_{\Box,n}}{W_{n,inv} / L} \implies W_n = 2 \times W_{n,inv} = 2 \times 4\lambda_{DR} = \mathbf{8\lambda_{DR} = 2,40\,\mu\text{m}}$$
+  $$R_{eq,N} = R_{on,NA} + R_{on,NB} = 2 \times \left(\frac{R_{\text{sq},n}}{W_n / L}\right) = \frac{R_{\text{sq},n}}{W_{n,inv} / L} \implies W_n = 2 \times W_{n,inv} = 2 \times 4\lambda_{DR} = \mathbf{8\lambda_{DR} = 2,40\,\mu\text{m}}$$
 - **Mạng PUN (2 PMOS song song):** Tình huống xấu nhất xảy ra khi chỉ có **1 PMOS dẫn** (ví dụ $A=0, B=1$ hoặc $A=1, B=0$). Để trễ sườn lên đạt chuẩn:
   $$W_p = W_{p,inv} = \mathbf{12\lambda_{DR} = 3,60\,\mu\text{m}}$$
   *(Khi cả hai PMOS cùng dẫn $A=0, B=0$, điện trở tương đương giảm còn một nửa $R_{eq,P} = R_{on,p0}/2 \approx 496\,\Omega$, trễ $t_{pLH}$ nhanh gấp đôi).*
@@ -98,7 +98,7 @@ Theo định lý De Morgan:
 - **Mạng PDN (2 NMOS song song):** Tình huống xấu nhất khi chỉ có **1 NMOS dẫn**:
   $$W_n = W_{n,inv} = \mathbf{4\lambda_{DR} = 1,20\,\mu\text{m}}$$
 - **Mạng PUN (2 PMOS nối tiếp):** Bắt buộc cả 2 PMOS phải cùng dẫn để kéo lên nguồn $V_{DD}$. Do độ linh động lỗ trống yếu hơn electron 3 lần ($\mu_p \approx \mu_n / 3$), việc mắc nối tiếp 2 PMOS đòi hỏi mỗi transistor phải rộng gấp đôi PMOS chuẩn:
-  $$R_{eq,P} = R_{on,PA} + R_{on,PB} = 2 \times \left(\frac{R_{\Box,p}}{W_p / L}\right) = R_{on,p0} \implies W_p = 2 \times W_{p,inv} = 2 \times 12\lambda_{DR} = \mathbf{24\lambda_{DR} = 7,20\,\mu\text{m}}$$
+  $$R_{eq,P} = R_{on,PA} + R_{on,PB} = 2 \times \left(\frac{R_{\text{sq},p}}{W_p / L}\right) = R_{on,p0} \implies W_p = 2 \times W_{p,inv} = 2 \times 12\lambda_{DR} = \mathbf{24\lambda_{DR} = 7,20\,\mu\text{m}}$$
 
 > [!NOTE]
 > **Điểm mấu chốt về trễ lý thuyết:**  

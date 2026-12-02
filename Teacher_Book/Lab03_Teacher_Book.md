@@ -69,7 +69,7 @@ $$R_{on,n0} \approx 969\,\Omega, \quad R_{on,p0} \approx 992\,\Omega$$
 
 1. **Mạng kéo xuống (PDN):**
    - **Nhánh $A \cdot B$ (2 NMOS nối tiếp):** Khi $A=1, B=1$, dòng xả đi qua $M_{NA}$ và $M_{NB}$ nối tiếp. Để tổng điện trở bằng $R_{on,n0}$:
-     $$R_{eq,N(AB)} = R_{on,NA} + R_{on,NB} = 2 \times \frac{R_{\Box,n}}{W_{n,AB}/L} = \frac{R_{\Box,n}}{W_{n,inv}/L}$$
+     $$R_{eq,N(AB)} = R_{on,NA} + R_{on,NB} = 2 \times \frac{R_{\text{sq},n}}{W_{n,AB}/L} = \frac{R_{\text{sq},n}}{W_{n,inv}/L}$$
      $$\implies W_{n,A} = W_{n,B} = 2 \times W_{n,inv} = 2 \times 4\lambda_{DR} = \mathbf{8\lambda_{DR} = 2,40\,\mu\text{m}}$$
      *(Mỗi NMOS có điện trở $R_{on} \approx 484,5\,\Omega \implies R_{eq} \approx 969,0\,\Omega$)*.
    - **Nhánh $C$ (1 NMOS đơn):** Khi $C=1$, chỉ có $M_{NC}$ dẫn:
@@ -79,7 +79,7 @@ $$R_{on,n0} \approx 969\,\Omega, \quad R_{on,p0} \approx 992\,\Omega$$
    - Cụm $(M_{PA} \parallel M_{PB})$ mắc nối tiếp với $M_{PC}$.
    - **Tình huống xấu nhất (Worst-Case Pull-Up):** Xảy ra khi chỉ có **1 PMOS trong cụm song song dẫn** kết hợp với $M_{PC}$ (ví dụ $A=0, B=1, C=0$ hoặc $A=1, B=0, C=0$). Khi đó đường dẫn từ $V_{DD}$ xuống $Out$ đi qua đúng 2 PMOS mắc nối tiếp.
    - Để tổng điện trở nhánh xấu nhất bằng $R_{on,p0}$:
-     $$R_{eq,P} = R_{on,P(A/B)} + R_{on,PC} = 2 \times \frac{R_{\Box,p}}{W_p/L} = R_{on,p0}$$
+     $$R_{eq,P} = R_{on,P(A/B)} + R_{on,PC} = 2 \times \frac{R_{\text{sq},p}}{W_p/L} = R_{on,p0}$$
      $$\implies W_{p,A} = W_{p,B} = W_{p,C} = 2 \times W_{p,inv} = 2 \times 12\lambda_{DR} = \mathbf{24\lambda_{DR} = 7,20\,\mu\text{m}}$$
      *(Mỗi PMOS có điện trở $R_{on} \approx 496,0\,\Omega \implies R_{eq,P} \approx 992,1\,\Omega$)*.
 

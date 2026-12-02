@@ -36,7 +36,8 @@ Cho Inverter chuẩn `INV_X1`:
 
 #### 1. Định cỡ Cổng NAND2 ($Y = \overline{A \cdot B}$):
 - **Mạng kéo xuống (PDN):** 2 NMOS mắc nối tiếp. Khi cả hai cùng dẫn:
-  $$R_{eq,N} = R_{on,NA} + R_{on,NB} = 2 \times \left(\frac{R_{\Box,n}}{W_n / L}ight) = \frac{R_{\Box,n}}{W_{n,inv} / L}$$
+  $$R_{eq,N} = R_{on,NA} + R_{on,NB} = 2 \times \left(\frac{R_{\text{sq},n}}{W_n / L}
+\right) = \frac{R_{\text{sq},n}}{W_{n,inv} / L}$$
   $$\implies W_n = 2 \times W_{n,inv} = 2 \times 4\lambda_{DR} = \mathbf{8\lambda_{DR} = 2,40\,\mu\text{m}}$$
   *(Mỗi NMOS có điện trở $R_{on,N1} = R_{on,N2} \approx 484,5\,\Omega \implies R_{eq,N} \approx 969,0\,\Omega = R_{on,n0}$)*.
 - **Mạng kéo lên (PUN):** 2 PMOS mắc song song. Tình huống bất lợi nhất là chỉ có **1 PMOS dẫn**:
@@ -48,7 +49,8 @@ Cho Inverter chuẩn `INV_X1`:
   $$W_n = W_{n,inv} = \mathbf{4\lambda_{DR} = 1,20\,\mu\text{m}} \implies R_{eq,N,worst} = R_{on,n0} \approx 969,0\,\Omega$$
   *(Khi cả 2 NMOS cùng dẫn: $R_{eq,N,best} = R_{on,n0}/2 \approx 484,5\,\Omega$, trễ sườn xuống nhanh gấp đôi)*.
 - **Mạng kéo lên (PUN):** 2 PMOS mắc nối tiếp. Bắt buộc cả 2 PMOS phải cùng dẫn:
-  $$R_{eq,P} = R_{on,PA} + R_{on,PB} = 2 \times \left(\frac{R_{\Box,p}}{W_p / L}ight) = R_{on,p0}$$
+  $$R_{eq,P} = R_{on,PA} + R_{on,PB} = 2 \times \left(\frac{R_{\text{sq},p}}{W_p / L}
+\right) = R_{on,p0}$$
   $$\implies W_p = 2 \times W_{p,inv} = 2 \times 12\lambda_{DR} = \mathbf{24\lambda_{DR} = 7,20\,\mu\text{m}}$$
   *(Mỗi PMOS có điện trở $R_{on,P1} = R_{on,P2} \approx 496,0\,\Omega \implies R_{eq,P} \approx 992,1\,\Omega = R_{on,p0}$)*.
 
@@ -105,7 +107,8 @@ Trong chuỗi 2 NMOS của NAND2, nút nội $X_n$ nằm giữa $M_{NA}$ (gần 
   $$V(X_n) = V_{DD} - V_{tn}(V(X_n))$$
 - **Ảnh hưởng của Hiệu ứng Thân (Body Effect):**
   Cực thân của $M_{NA}$ nối đất $GND = 0\,\text{V}$, cực nguồn là nút $X_n \implies V_{SB} = V(X_n) > 0$.
-  $$V_{tn}(V_{SB}) = V_{tn0} + \gamma \left(\sqrt{2\phi_F + V_{SB}} - \sqrt{2\phi_F}ight)$$
+  $$V_{tn}(V_{SB}) = V_{tn0} + \gamma \left(\sqrt{2\phi_F + V_{SB}} - \sqrt{2\phi_F}
+\right)$$
   Với $V_{tn0} = 0,70\,\text{V}, \gamma \approx 0,50\,\text{V}^{1/2}, 2\phi_F \approx 0,60\,\text{V}$:  
   Điện áp ngưỡng tăng lên $V_{tn} \approx 1,1 - 1,3\,\text{V}$.  
   Do đó, điện áp nạp cực đại của nút nội đạt:  
@@ -117,7 +120,8 @@ Trong chuỗi 2 NMOS của NAND2, nút nội $X_n$ nằm giữa $M_{NA}$ (gần 
   $$t_{pHL(Ca1)} = \ln(2) \cdot (R_{on,NA} + R_{on,NB}) \cdot C_L$$
 - **Ca 2 (Ngõ vào $B$ kích $0 \to 1$, ngõ $A = 5,0\,\text{V}$ static):**
   Nút $X_n$ đã tích sẵn điện tích ở điện áp $\approx 3,8\,\text{V}$. Khi $B$ bật, $M_{NB}$ phải xả đồng thời cả $C_L$ và $C_{int}$:
-  $$t_{pHL(Ca2)} = \ln(2) \cdot \left[ (R_{on,NA} + R_{on,NB}) C_L + R_{on,NB} C_{int} ight]$$
+  $$t_{pHL(Ca2)} = \ln(2) \cdot \left[ (R_{on,NA} + R_{on,NB}) C_L + R_{on,NB} C_{int} 
+ight]$$
   $$\Delta t_{pHL} = t_{pHL(Ca2)} - t_{pHL(Ca1)} = \ln(2) \cdot R_{on,NB} \cdot C_{int}$$
 
 **Tính toán định lượng:**
