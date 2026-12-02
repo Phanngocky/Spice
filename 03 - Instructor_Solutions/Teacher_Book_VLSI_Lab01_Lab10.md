@@ -355,7 +355,7 @@ Bảng số liệu chuẩn dùng để đối chiếu khi chấm bài thực hà
 ## 0.10. CÂU HỎI MỞ RỘNG VÀ ĐÁP ÁN GỢI Ý
 
 1. **Câu hỏi:** *"Nếu trong phân tích quá độ `.tran`, ta đặt $T_{on} = 2\tau$ thay vì $5\tau$ thì điều gì sẽ xảy ra với các phép đo trễ và thời gian sườn?"*  
-   - *Đáp án gợi ý:* Sau $2\tau$, điện áp tụ chỉ nạp được $V_0(1 - e^{-2}) \approx 86,5\text{ pct} \cdot V_0$ ($4,32\,\text{V}$). Tụ chưa nạp no đã bị xả sớm, làm điện áp đỉnh bị sụt mất 13,5%. Hệ quả: phép đo sườn tăng $t_r$ ($1010% $\\to$ 90%%) sẽ bị hỏng hoàn toàn vì điện áp không bao giờ chạm tới mốc 90% ($4,5\,\text{V}$).
+   - *Đáp án gợi ý:* Sau $2\tau$, điện áp tụ chỉ nạp được $V_0(1 - e^{-2}) \approx 86,5$% $\cdot V_0$ ($4,32\,\text{V}$). Tụ chưa nạp no đã bị xả sớm, làm điện áp đỉnh bị sụt mất 13,5%. Hệ quả: phép đo sườn tăng $t_r$ (10% $\to$ 90%) sẽ bị hỏng hoàn toàn vì điện áp không bao giờ chạm tới mốc 90% ($4,5\,\text{V}$).
 2. **Câu hỏi:** *"Tại sao trong mạch RC, tích giữa thời gian sườn tăng $t_r$ và tần số cắt $f_c$ lại là một hằng số không đổi xấp xỉ $0,35$?"*  
    - *Đáp án gợi ý:* Ta có $t_r = \ln(9) \cdot RC \approx 2,1972 \cdot RC$ và $f_c = \frac{1}{2\pi RC}$. Nhân hai vế:
      $$t_r \cdot f_c = (2,1972 \cdot RC) \cdot \left(\frac{1}{2\pi RC}\right) = \frac{2,1972}{2\pi} \approx \mathbf{0,3497} \approx \mathbf{0,35}$$

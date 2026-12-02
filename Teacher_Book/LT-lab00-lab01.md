@@ -77,6 +77,8 @@
 
 - **Tích phân số và bước thời gian:** Phương pháp hình thang có độ chính xác bậc hai theo bước; `dTmax` nên nhỏ hơn $\tau$ nhiều lần (ví dụ $\tau/100 \text{–} \tau/1000$). Chỉ kiểm chứng bằng hai bước khác nhau mới biết sai số thật `[K: chạy dTmax = 0,1 µs, 1 µs, 20 µs, 100 µs để lập bảng sai số]`.
 
+![Sơ đồ mạch nạp xả RC chuẩn Lab 0](../02%20-%20Student%20Workbook/images/rc_charge_discharge_schematic.png)
+
 ![Tham số PULSE, đáp ứng quá độ RC và biểu đồ Bode](images/lt00_pulse_bode.png)
 
 ## 0.6 Từ mô hình đến phép đo
@@ -176,7 +178,7 @@
 - **Bão hòa ($V_{DS} \ge V_{ov}$):**
   $$I_D = \frac{1}{2} K' \frac{W}{L} V_{ov}^2 (1 + \lambda_{CLM} V_{DS})$$
 - **Body effect:** $V_t = V_{t0} + \gamma \left( \sqrt{2\phi_F + V_{SB}} - \sqrt{2\phi_F} \right)$ với $\gamma_n = 0{,}40\,\text{V}^{1/2}$, $\gamma_p = 0{,}50\,\text{V}^{1/2}$, $2\phi_F = 0{,}70\,\text{V}$ (`[PDK]`).
-- **Hiệu ứng kênh ngắn ở $L = 0{,}60\,\mu\text{m}$:** Trong [C5_models.txt](../04%20-%20Models_and_Libraries/C5_models.txt) (`LEVEL = 3`), các tham số `VMAX = 1.0E5`, `THETA = 0.05/0.10`, `KAPPA = 0.10/0.20` mô tả **bão hòa vận tốc** và **suy giảm độ linh động** theo trường dọc, làm dòng đo thực tế nhỏ hơn mô hình bậc hai và đường $\sqrt{I_D}$ theo $V_{GS}$ không còn thẳng tuyệt đối.
+- **Hiệu ứng kênh ngắn ở $L = 0{,}60\,\mu\text{m}$:** Trong [C5_models.txt](../04%20-%20Models_and_Libraries/C5_models.txt) (`LEVEL = 3`), các tham số `VMAX = 1.0E5`, `THETA = 0.05/0.10`, `KAPPA = 0.10/0.20` mô tả **bão hòa vận tốc** và **suy giảm độ linh động** theo trường dọc, làm dòng đo thực tế nhỏ hơn mô hình bậc hai và đường $\sqrt{I_D}$ theo $V_{GS}$ không còn là đường thẳng lý tưởng.
 
 ### B. Trích xuất tham số từ phép đo (`Ex1.1`)
 - **Trích xuất $V_t$:** Hai phương pháp cho kết quả hơi khác nhau: (i) ngoại suy tuyến tính $I_D$–$V_{GS}$ ở $V_{DS} = 0{,}1\,\text{V}$; (ii) ngoại suy $\sqrt{I_D}$ ở bão hòa. Do bão hòa vận tốc, (ii) lệch khỏi `VTO` (`0,70 V` / `-0,80 V`).

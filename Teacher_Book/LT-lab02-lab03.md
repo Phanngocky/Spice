@@ -77,6 +77,10 @@ Trong chuỗi hai NMOS, nút giữa $X_n$ có điện dung $C_{int}$. Khi $X_n$ 
 - **Khoảng cách Poly–Poly:** Tối thiểu $3\lambda_{DR}$ khi chỉ có khuếch tán chung; khi giữa hai Poly cần đặt một contact (ví dụ nút `Out` giữa hai PMOS) cần khoảng **$6\lambda_{DR}$** (contact $2\lambda_{DR}$ + hai khoảng cách $2\lambda_{DR}$) `[K: luật SCMOS và DRC của Electric]`.
 - **Chiều cao ô:** `NAND2` ($W_p = 12\lambda_{DR}$) vừa ô chuẩn $40\lambda_{DR}$; `NOR2` ($W_p = 24\lambda_{DR}$) cần ô mở rộng ($60\lambda_{DR}$) hoặc gập ngón `[K]`.
 
+![Sơ đồ nguyên lý cổng NAND2 chuẩn](../02%20-%20Student%20Workbook/images/nand2_schematic.png)
+
+![Sơ đồ nguyên lý cổng NOR2 chuẩn](../02%20-%20Student%20Workbook/images/nor2_schematic.png)
+
 ![Stick Diagram NAND2 theo đường đi Euler và so sánh sizing NAND2 vs NOR2](images/lt02_nand_nor_euler.png)
 
 ## 2.6 Từ mô hình đến phép đo
@@ -187,6 +191,10 @@ Hàm $Y = \overline{(A + B) \cdot C}$: NMOS `A, B, C` đều $8\lambda_{DR}$; PM
 - Chân `C` có $C_{in}$ nhỏ hơn $12{,}5$% so với `A, B` và không qua nút nội chuỗi 2 NMOS nên thường ưu tiên cho tín hiệu đến muộn.
 - **Euler `AOI21`:** Thứ tự chung **`C – A – B`**: dải N: `[GND] C [Out] A [Xn] B [GND]`; dải P: `[Out] C [Xp] A [VDD] B [Xp]` (nút $X_p$ xuất hiện 2 lần nên cần một đường nối kim loại). PMOS $24\lambda_{DR}$ dùng ô mở rộng ($\approx 60\lambda_{DR}$ `[K]`) hoặc gập ngón $2 \times 12\lambda_{DR}$.
 
+![Sơ đồ nguyên lý cổng phức hợp AOI21](../02%20-%20Student%20Workbook/images/aoi21_schematic.png)
+
+![Sơ đồ chuỗi đệm Inverter lái tải lớn](../02%20-%20Student%20Workbook/images/buffer_chain_schematic.png)
+
 ![Hồi quy Logical Effort theo h đúng và tối ưu số tầng chuỗi đệm](images/lt03_aoi21_euler_le.png)
 
 ## 3.6 Từ mô hình đến phép đo
@@ -206,7 +214,7 @@ Hàm $Y = \overline{(A + B) \cdot C}$: NMOS `A, B, C` đều $8\lambda_{DR}$; PM
 | "$g$ đo bằng so sánh trễ ở cùng $C_L$" | Cùng sức kéo và cùng $C_L$ thì trễ xấu nhất như nhau; $g$ thể hiện ở $C_{in}$ |
 | "Số tầng càng nhiều càng nhanh" | Có điểm tối ưu $\hat{N}$; thêm tầng sẽ tăng trễ ký sinh |
 | "$p$ chỉ phụ thuộc cổng" | Phụ thuộc cách khai báo `AS/AD/PS/PD` trong netlist/layout |
-| "LE cho số đo chính xác tuyệt đối" | LE là mô hình bậc nhất; số đo lệch do bão hòa vận tốc, ký sinh, sườn vào |
+| "LE cho số đo trùng khớp hoàn toàn" | LE là mô hình bậc nhất; số đo lệch do bão hòa vận tốc, ký sinh, sườn vào |
 | "Giảm 40% là giảm 40% diện tích" | 40% là số lượng transistor ($6\,\text{T}$ vs $10\,\text{T}$); $\Sigma W$ chỉ giảm $\approx 18$% |
 
 ## 3.8 Gợi ý giảng dạy

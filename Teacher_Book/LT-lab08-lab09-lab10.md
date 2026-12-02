@@ -65,6 +65,12 @@ $$t = \frac{C_{BL} \cdot \Delta V_{BL}}{I_{cell}} \implies \Delta V_{BL} = 150\,
 - **Tầng nhập `Mn_pass1/2`:** NMOS pass chỉ truyền tới $V_G - V_{tn}(V_{SB}) \approx 3{,}6\text{–}3{,}8\,\text{V}$, không truyền được mức chung $\approx 5\,\text{V}$ từ `BL/BLB`; phải dùng khóa cách ly điều khiển bởi `saen_b` (ngược pha `saen`) kết hợp cổng truyền CMOS (`tg_gate`) hoặc PMOS pass khi `BL/BLB` ở gần $V_{DD}$.
 - **Năng lượng nạp lại bitline:** $\Delta E = C_{BL} V_{DD} \Delta V_{BL}$ $\implies$ đọc ở $0{,}15\,\text{V}$ tiết kiệm $\approx 94$% năng lượng nạp lại bitline so với xả tới $2{,}5\,\text{V}$ (`[suy dẫn]`).
 
+![Sơ đồ nguyên lý ô nhớ SRAM 6T](../02%20-%20Student%20Workbook/images/sram_6t_cell_schematic.png)
+
+![Sơ đồ nguyên lý mạch khuếch đại cảm nhận VLSA](../02%20-%20Student%20Workbook/images/sense_amplifier_schematic.png)
+
+![Butterfly Curve SRAM 6T che do Hold va Read (SNM)](images/lt08_butterfly_snm.png)
+
 ![Dien ap V_Q(CR) va thang thoi gian xa Bitline C_BL = 1 pF](images/lt08_sram_butterfly_vlsa.png)
 
 ## 8.6 Từ mô hình đến phép đo
@@ -159,6 +165,10 @@ Số nhánh nối vào: $P_1, P_2$ xuất hiện **6 lần** trong `CLG`. Với 
 ### C. Ước lượng thô trễ $C_0 \to C_4$
 Tầng `AOI54321` + `INV` cho $t(C_0 \to C_4) \approx 115\,\text{ps}$ (so với `RCA` 4 tầng $\approx 240\,\text{ps}$ $\implies$ cải thiện cỡ $\sim 50$% riêng đường $C_0 \to C_4$ `[suy dẫn thô; K]`). Không khẳng định *"nhanh hơn trên 60%"* trước khi đo.
 
+![Kiến trúc bộ cộng nhanh 4-bit CLA](../02%20-%20Student%20Workbook/images/cla_4bit_architecture.png)
+
+![Sơ đồ khối tạo Carry Lookahead CLG](../02%20-%20Student%20Workbook/images/clg_carry_logic_schematic.png)
+
 ![Tai Fan-in tren cac co P_i, G_i va so sanh Sigma W](images/lt09_cla_clg_fanin.png)
 
 ## 9.6 Từ mô hình đến phép đo
@@ -184,7 +194,7 @@ Tầng `AOI54321` + `INV` cho $t(C_0 \to C_4) \approx 115\,\text{ps}$ (so với 
 
 **Câu hỏi vấn đáp:**
 1. *Vì sao $C_4$ cần cổng 5 nhánh?* — Vì có 5 số hạng từ $G_3$ đến $P_3 P_2 P_1 P_0 C_0$.
-2. *Điều kiện để CLA vượt trội RCA?* — $N$ lớn, định cỡ hợp lý, dùng lookahead phân cấp.
+2. *Điều kiện để CLA nhanh hơn đáng kể so với RCA?* — $N$ lớn, định cỡ hợp lý, dùng lookahead phân cấp.
 3. *Vì sao đo $C_0 \to C_4$ chưa đủ?* — Bỏ qua tầng `PG` (vốn chịu tải nặng từ `CLG`).
 4. *Vì sao `P1, P2` nặng tải nhất?* — Xuất hiện 6 lần trong 4 cổng của `CLG`.
 5. *Mở rộng lên 16 bit thế nào?* — Lookahead phân cấp theo nhóm 4 bit ($P_G, G_G$).
@@ -258,6 +268,8 @@ Cờ `Z` và `C_out` tính **trước** thanh ghi ngõ ra (`res[3:0]`), cùng ch
 
 ### D. Toàn vẹn nguồn ($IR\text{-drop}$)
 $\Delta V_{IR} = R_{eff} \cdot I_{peak}(V_{DD})$. Với vòng nguồn chu vi $\sim 1\,\text{mm}$, $R_{\text{vòng}} \approx 11{,}1\,\Omega$ ($R_{eff} \approx 3\text{–}10\,\Omega$) và $I_{peak} \approx 10\text{–}20\,\text{mA} \implies \Delta V_{IR} \approx 30\text{–}200\,\text{mV}$ (`[suy dẫn thô; K]`). Sinh viên đo `I_peak(Vdd)` và nhân $R_{eff}$ kèm giả định.
+
+![Kiến trúc hệ thống ALU 4-bit có thanh ghi](../02%20-%20Student%20Workbook/images/alu_4bit_top_architecture.png)
 
 ![Ngan sach thoi gian Pre-layout va Pham vi Layout lat cat 1-bit alu_1b_slice](images/lt10_alu_critical_path_slice.png)
 

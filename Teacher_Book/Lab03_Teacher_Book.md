@@ -136,13 +136,17 @@ $$C_{in,inv} \propto W_n + W_p = 4\lambda + 12\lambda = 16\lambda_{DR}$$
 Cho tín hiệu từ một cổng logic chuẩn lái tải nặng $C_L = 1,0\,\text{pF} = 1000\,\text{fF}$.  
 Giả sử ngõ vào chuỗi đệm có kích thước bằng Inverter cơ sở $1\times$ ($C_{in,inv} \approx 20\,\text{fF}$).  
 Nỗ lực đường truyền:
-$$F = G \cdot B \cdot H = (1 \times 1 \times \dots) \cdot 1 \cdot \left(\frac{1000\,\text{fF}}{20\,\text{fF}}ight) = H = 50,0$$
+$$F = G \cdot B \cdot H = (1 \times 1 \times \dots) \cdot 1 \cdot \left(\frac{1000\,\text{fF}}{20\,\text{fF}}
+ight) = H = 50,0$$
 
 Trễ tổng cộng qua chuỗi $N$ tầng Inverter:
-$$D = \sum_{i=1}^N (g_i h_i + p_i) = N \cdot \hat{f} + N \cdot p_{inv} = N \left(H^{1/N} + 1ight) \cdot \tau$$
+$$D = \sum_{i=1}^N (g_i h_i + p_i) = N \cdot \hat{f} + N \cdot p_{inv} = N \left(H^{1/N} + 1
+ight) \cdot \tau$$
 
 Tìm cực tiểu của $D$ theo biến liên tục $N$:
-$$\frac{\partial D}{\partial N} = \left(H^{1/N} + 1ight) + N \cdot H^{1/N} \cdot \left(-\frac{\ln H}{N^2}ight) = 0$$
+$$\frac{\partial D}{\partial N} = \left(H^{1/N} + 1
+ight) + N \cdot H^{1/N} \cdot \left(-\frac{\ln H}{N^2}
+ight) = 0$$
 $$\hat{f} + 1 - \hat{f} \ln \hat{f} = 0 \implies \hat{f} (\ln \hat{f} - 1) = 1 \implies \hat{f} \approx \mathbf{3,59} \approx 3,6$$
 
 ### b. Bảng Đánh giá Định lượng với $H = 50$:

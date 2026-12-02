@@ -23,7 +23,7 @@
 3. **Mạch RC Quá độ (P3 - $R = 5\,\text{k}\Omega, C = 10\,\text{nF}, V_0 = 5,0\,\text{V}$):**
    - Hằng số thời gian: $\tau = R \times C = 5 \times 10^3 \times 10 \times 10^{-9} = \mathbf{50,0\,\mu\text{s}}$.
    - Trễ 50%: $t_{50} = \ln(2) \cdot \tau = 0,69315 \times 50\,\mu\text{s} = \mathbf{34,66\,\mu\text{s}}$.
-   - Thời gian sườn tăng $t_r$ ($1010% $\\to$ 90%%): $t_r = \ln(9) \cdot \tau = 2,1972 \times 50\,\mu\text{s} = \mathbf{109,86\,\mu\text{s}} \approx 110\,\mu\text{s}$.
+   - Thời gian sườn tăng $t_r$ (10% $\to$ 90%): $t_r = \ln(9) \cdot \tau = 2,1972 \times 50\,\mu\text{s} = \mathbf{109,86\,\mu\text{s}} \approx 110\,\mu\text{s}$.
    - Tần số cắt $-3\,\text{dB}$: $f_c = \frac{1}{2\pi RC} \approx \mathbf{3183,1\,\text{Hz}} \approx \mathbf{3,183\,\text{kHz}}$.
 
 4. **Thiết lập nguồn xung PULSE (P4):**
@@ -46,8 +46,8 @@
 | **`.OP`** | $I(R1)$ (Ex0.1) | $0,1667\,\text{mA}$ | **$0,16667\,\text{mA}$** | Dòng điện dương từ `in` sang `out` |
 | **`.DC`** | Độ dốc $\Delta V_{out}/\Delta V_{in}$ | $0,6000$ | **$0,60000$** | Tuyến tính đồng bộ |
 | **`.TRAN`** | Trễ $t_{pd}$ 50% (Ex0.2) | $69,315\,\mu\text{s}$ | **$69,32\,\mu\text{s}$** | Trích xuất từ `.meas` |
-| **`.TRAN`** | Sườn tăng $t_r$ ($1010% $\\to$ 90%%) | $219,72\,\mu\text{s}$ | **$219,7\,\mu\text{s}$** | $t_r \approx 2,2 \tau$ |
-| **`.TRAN`** | Sườn giảm $t_f$ ($9090% $\\to$ 10%%) | $219,72\,\mu\text{s}$ | **$219,7\,\mu\text{s}$** | $t_f \approx 2,2 \tau$ |
+| **`.TRAN`** | Sườn tăng $t_r$ (10% $\to$ 90%) | $219,72\,\mu\text{s}$ | **$219,7\,\mu\text{s}$** | $t_r \approx 2,2 \tau$ |
+| **`.TRAN`** | Sườn giảm $t_f$ (90% $\to$ 10%) | $219,72\,\mu\text{s}$ | **$219,7\,\mu\text{s}$** | $t_f \approx 2,2 \tau$ |
 | **`.TRAN`** | Đỉnh dòng nạp $I_{peak,chg}$ | $+0,2500\,\text{mA}$ | **$+0,25000\,\text{mA}$** | Tại thời điểm $t = 0^+$ |
 | **`.TRAN`** | Đỉnh dòng xả $I_{peak,dis}$ | $-0,2483\,\text{mA}$ | **$-0,24832\,\text{mA}$** | Lệch 0,67% do $v_C(5\tau) = 4,966\,\text{V}$ |
 | **`.AC`** | Độ lợi dải thông $A_{V,0}$ (Ex0.3) | $1,000$ ($0\,\text{dB}$) | **$0,000\,\text{dB}$** | Tại tần số thấp $10\,\text{Hz}$ |

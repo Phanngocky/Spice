@@ -31,8 +31,10 @@ for f in all_files:
     imgs = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text)
     missing_imgs = []
     for im in imgs:
-        bname = os.path.basename(im)
-        if bname not in existing_imgs:
+        if im.startswith('http'):
+            continue
+        resolved = os.path.normpath(os.path.join(os.path.dirname(f), im))
+        if not os.path.exists(resolved):
             missing_imgs.append(im)
 
     # 3. Check CJK

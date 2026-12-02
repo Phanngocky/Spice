@@ -69,6 +69,10 @@ Hệ số $N(N+1)/2 = 1, 3, 6, 10, 15, 21$ cho $N = 1 \dots 6$. Hệ quả: chè
 - `mux2_tg` $= 6\,\text{T}$; `mux4_tg` (cây 3 `MUX2`) $= 18\,\text{T}$; MUX2 tĩnh (`AOI22 + INV + INV`) $= 10\text{–}12\,\text{T}$. So sánh trễ phải dùng **cùng nguồn lái** (`inv_x1`) và **cùng tải**.
 - Layout `mux2_tg` (tùy chọn nâng cao): 3 cột Poly (cột `INV`, cột `S`, cột $\overline{S}$), bề rộng tối thiểu cỡ $28\text{–}32\lambda_{DR}$ `[K]`.
 
+![Sơ đồ nguyên lý Cổng truyền CMOS (TG)](../02%20-%20Student%20Workbook/images/tg_schematic.png)
+
+![Sơ đồ nguyên lý MUX 2:1 dùng Cổng truyền](../02%20-%20Student%20Workbook/images/mux2_tg_schematic.png)
+
 ![Dien tro R_TG(Vin) va tre chuoi Elmore O(N^2)](images/lt04_tg_rtg_mux2.png)
 
 ## 4.6 Từ mô hình đến phép đo
@@ -88,7 +92,7 @@ Hệ số $N(N+1)/2 = 1, 3, 6, 10, 15, 21$ cho $N = 1 \dots 6$. Hệ quả: chè
 | "TG truyền mức đầy đủ nên không cần đệm" | Biên độ đủ, nhưng trễ phụ thuộc nguồn lái và chuỗi $N$ TG tăng theo $O(N^2)$ |
 | "Weak `'1'` $= V_{DD} - V_{tn0}$" | Phải dùng $V_{tn}(V_{SB})$ có body effect |
 | "PMOS không có body effect" | Có: N-Well nối $V_{DD}$ nên $V_{BS} = V_{DD} - V_{out}$ |
-| "$R_{TG}$ phẳng tuyệt đối" | Chỉ phẳng gần đúng; body effect làm đỉnh tăng ở giữa dải |
+| "$R_{TG}$ phẳng hoàn toàn như hằng số" | Chỉ phẳng gần đúng; body effect làm đỉnh tăng ở giữa dải |
 | "Không có tranh chấp vì hai TG bù pha" | Có khoảng chồng dẫn $\approx t_{pd,inv}$ do trễ Inverter tạo $\overline{S}$ |
 
 ## 4.8 Gợi ý giảng dạy
@@ -170,6 +174,10 @@ Master trong suốt khi `CLK = 0`; Slave trong suốt khi `CLK = 1`. Mỗi latch
 - **Metastability:** Xác suất lỗi trung bình giữa các sự cố:
   $$\text{MTBF} = \frac{e^{t_r / \tau_{reg}}}{T_w \cdot f_{clk} \cdot f_{data}}$$
   Tăng thời gian chờ $t_r$ (dùng bộ đồng bộ 2 flip-flop) làm MTBF tăng theo hàm mũ.
+
+![Sơ đồ nguyên lý D-Latch](../02%20-%20Student%20Workbook/images/dlatch_schematic.png)
+
+![Sơ đồ nguyên lý D-Flip-Flop Master-Slave](../02%20-%20Student%20Workbook/images/dff_ms_schematic.png)
 
 ![Cua so dinh thoi DFF va duong cong push-out 10% xac dinh t_setup](images/lt05_dff_timing_metastability.png)
 

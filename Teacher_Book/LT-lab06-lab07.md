@@ -68,6 +68,10 @@ Biểu thức này **bằng $Sum$** (đã kiểm đủ 8 tổ hợp). Vì PDN th
 ### F. Layout (`Euler`)
 Chuỗi Euler của PDN Carry: **`B, A, Cin, A, B`** (dùng chung cho PUN). `Mirror Adder` có 14 cặp N/P ($\ge 70\lambda_{DR}$ đến $\approx 112\lambda_{DR}$ `[suy dẫn; K]`), không phù hợp vẽ tay từ đầu trong một buổi 135'.
 
+![Sơ đồ nguyên lý Mirror Adder 28T](../02%20-%20Student%20Workbook/images/mirror_adder_schematic.png)
+
+![Sơ đồ nguyên lý TG Adder](../02%20-%20Student%20Workbook/images/tg_adder_schematic.png)
+
 ![Duong toi han Mirror Adder 28T va tre chuoi RCA tuyen tinh vs TG Adder](images/lt06_mirror_adder_rca.png)
 
 ## 6.6 Từ mô hình đến phép đo
@@ -159,6 +163,10 @@ Keeper phải yếu hơn đường PDN xấu nhất. Ước lượng thô dòng 
 
 ### D. Domino & Tần số tối thiểu (`Ex7.5`)
 Inverter đệm đảm bảo ngõ ra mỗi tầng chỉ tăng $0 \to 1$ trong Evaluate, ngăn xả sai tầng sau. Tần số tối thiểu bị giới hạn bởi thời gian giữ điện tích $\approx C_X \Delta V / I_{\text{rò}}$.
+
+![Sơ đồ nguyên lý Logic động CMOS](../02%20-%20Student%20Workbook/images/dynamic_cmos_schematic.png)
+
+![Sơ đồ nguyên lý Domino CMOS](../02%20-%20Student%20Workbook/images/domino_logic_schematic.png)
 
 ![Pha Precharge Evaluate, Charge Sharing va danh doi Keeper](images/lt07_domino_charge_sharing_keeper.png)
 
