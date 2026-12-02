@@ -1,9 +1,19 @@
 # BỘ GIÁO TRÌNH NỘI BỘ DÀNH CHO GIẢNG VIÊN VÀ TRỢ GIẢNG (TEACHER'S BOOK)
 ## HỌC PHẦN THỰC HÀNH THIẾT KẾ VI MẠCH VLSI (MÃ HỌC PHẦN: 5505382)
-### Tiến trình Công nghệ: MOSIS SCMOS C5N 0,5 µm ($V_{DD} = 5,0\,\text{V}, \lambda = 0,30\,\mu\text{m}$)
+### Tiến trình Công nghệ: MOSIS SCMOS C5N 0,5 µm ($V_{DD} = 5,0\,\text{V}, \lambda_{DR} = 0,30\,\mu\text{m}$)
 
-> **LƯU HÀNH NỘI BỘ — TUYỆT ĐỐI KHÔNG PHÁT CHO SINH VIÊN**  
-> Thư mục này chứa đầy đủ cẩm nang hướng dẫn sư phạm, kiến thức nền tảng vật lý toán, kịch bản giảng dạy, đáp án chi tiết, bảng số liệu đối chuẩn SPICE Benchmark và câu hỏi vấn đáp cho từng bài thực hành từ **Lab 00 đến Lab 10**.
+> **LƯU HÀNH NỘI BỘ — KHÔNG PHÁT CHO SINH VIÊN**  
+> Thư mục này chứa tài liệu lý thuyết giảng dạy chuẩn hóa (`00_Tong_Quan_Va_QC.md`, `LT-lab*.md` kèm hình ảnh minh họa trong `images/`) và bộ hướng dẫn chi tiết từng buổi (`Lab00_Teacher_Book.md` .. `Lab10_Teacher_Book.md`).
+
+---
+
+## 0. TÀI LIỆU LÝ THUYẾT & QUẢN TRỊ CHẤT LƯỢNG (BỘ CHUẨN MỚI)
+- **Tổng quan & Quy trình QC:** [00_Tong_Quan_Va_QC.md](00_Tong_Quan_Va_QC.md) (Phần A, Phần Z, Bảng hằng số chuẩn hóa từ `C5_models.txt`).
+- **Chương 0–1 (SPICE, RC, MOSFET, Inverter):** [LT-lab00-lab01.md](LT-lab00-lab01.md)
+- **Chương 2–3 (NAND2, NOR2, AOI21, Logical Effort):** [LT-lab02-lab03.md](LT-lab02-lab03.md)
+- **Chương 4–5 (Transmission Gate, MUX, D-Latch, DFF):** [LT-lab04-lab05.md](LT-lab04-lab05.md)
+- **Chương 6–7 (Full Adder, Dynamic CMOS, Domino):** [LT-lab06-lab07.md](LT-lab06-lab07.md)
+- **Chương 8–10 (SRAM 6T, VLSA, CLA 4-bit, Capstone ALU):** [LT-lab08-lab09-lab10.md](LT-lab08-lab09-lab10.md)
 
 ---
 
